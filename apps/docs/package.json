@@ -21,6 +21,7 @@
     "build:components": "tsx scripts/build-components.mts"
   },
   "dependencies": {
+    "@nepui/presets": "workspace:*",
     "@base-ui/react": "^1.8.0",
     "@codemirror/commands": "^6.11.1",
     "@codemirror/lang-css": "^6.3.1",

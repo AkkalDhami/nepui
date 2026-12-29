@@ -19,6 +19,11 @@
       "type": "string",
       "default": ".",
       "description": "The root directory of your application source code, relative to the project root. The nepui CLI uses this directory as the base when resolving component installation paths."
+    },
+    "preset": {
+      "type": "string",
+      "pattern": "^n[0-9A-Za-z]{1,8}$",
+      "description": "The compact theme preset applied by `nepui init --preset`. Create and copy a code at https://nepui.vercel.app/create."
     }
   },
   "required": ["target", "src"],

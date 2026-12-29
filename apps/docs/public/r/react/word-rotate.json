@@ -18,7 +18,7 @@
     },
     {
       "path": "registry/react/word-rotate/index.ts",
-      "content": "export * from \"./word-rotate\";\n",
+      "content": "export * from \"./word-rotate\"\n",
       "type": "registry:ui",
       "target": "components/nepui/word-rotate/index.ts"
     }

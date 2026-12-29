@@ -22,6 +22,33 @@
       ]
     },
     {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "Copy text or a target element with accessible success and failure feedback.",
+      "registryDependencies": [
+        "https://nepui.vercel.app/r/html/button.json",
+        "https://nepui.vercel.app/r/html/icon-swap.json"
+      ],
+      "files": [
+        {
+          "path": "registry/html/copy-button/copy-button.html",
+          "type": "registry:ui",
+          "target": "html/copy-button.html"
+        },
+        {
+          "path": "registry/html/copy-button/copy-button.css",
+          "type": "registry:ui",
+          "target": "styles/copy-button.css"
+        },
+        {
+          "path": "registry/html/copy-button/copy-button.js",
+          "type": "registry:ui",
+          "target": "javascripts/copy-button.js"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -816,6 +843,11 @@
           "path": "registry/html/hover-card/hover-card.css",
           "type": "registry:ui",
           "target": "styles/hover-card.css"
+        },
+        {
+          "path": "registry/html/hover-card/javascripts/hover-card.js",
+          "type": "registry:ui",
+          "target": "javascripts/hover-card.js"
         }
       ]
     },
