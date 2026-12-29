@@ -30,7 +30,6 @@
     --np-popover-max-height,
     var(--available-height, calc(100dvh - 1rem))
   );
-  margin: 0;
   padding: var(--np-popover-padding);
   gap: var(--np-popover-gap);
   border: 0;
@@ -62,7 +61,6 @@
 
 :is(.np-popover, [data-np-popover])[popover] {
   position: fixed;
-  inset: auto;
   transition:
     opacity var(--np-popover-duration) ease,
     transform var(--np-popover-duration) ease,
@@ -70,7 +68,7 @@
     display var(--np-popover-duration) ease allow-discrete;
 }
 
-@supports (position-area: bottom) {
+@supports (position-area: block-end) {
   :is(.np-popover, [data-np-popover])[popover] {
     --np-popover-offset: 4px;
     --np-popover-edge: 8px;
@@ -79,10 +77,14 @@
     --np-popover-align-end: span-inline-start;
     --np-popover-align-area: ;
 
+    inset: auto;
     margin: var(--np-popover-edge);
     margin-block-start: var(--np-popover-offset);
     position-area: var(--np-popover-side-area) var(--np-popover-align-area);
-    position-try-fallbacks: flip-block;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
     translate: var(--np-popover-align-offset, 0px) 0px;
   }
 
@@ -137,6 +139,13 @@
 
   :is(.np-popover, [data-np-popover])[popover][data-align="end"] {
     --np-popover-align-area: var(--np-popover-align-end);
+  }
+}
+
+@supports not (position-area: block-end) {
+  :is(.np-popover, [data-np-popover])[popover] {
+    inset: auto;
+    margin: 0;
   }
 }
 

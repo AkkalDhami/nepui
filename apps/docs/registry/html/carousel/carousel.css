@@ -32,7 +32,7 @@
 }
 
 :is(.np-carousel-viewport, [data-np-carousel-viewport]):focus-visible {
-  border-radius: 0.25rem;
+  border-radius: var(--np-radius-sm);
   box-shadow: 0 0 0 3px color-mix(in oklch, var(--np-ring), transparent 50%);
 }
 

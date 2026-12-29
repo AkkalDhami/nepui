@@ -73,9 +73,13 @@ dialog:is(.np-dialog-content, [data-np-dialog-content]):not([open]) {
   }
 }
 
-html:has(dialog:is(.np-dialog-content, [data-np-dialog-content]):modal) {
+dialog:is(.np-dialog-content, [data-np-dialog-content]):modal {
+  overscroll-behavior: contain;
+}
+
+dialog:is(.np-dialog-content, [data-np-dialog-content])::backdrop {
   overflow: hidden;
-  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
 }
 
 .np-dialog-overlay,

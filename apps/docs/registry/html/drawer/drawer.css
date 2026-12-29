@@ -184,9 +184,13 @@ dialog:is(.np-drawer-content, [data-np-drawer-content]):has(
   transform-origin: 50% 100%;
 }
 
-html:has(dialog:is(.np-drawer-content, [data-np-drawer-content]):modal) {
+dialog:is(.np-drawer-content, [data-np-drawer-content]):modal {
+  overscroll-behavior: contain;
+}
+
+dialog:is(.np-drawer-content, [data-np-drawer-content])::backdrop {
   overflow: hidden;
-  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
 }
 
 .np-drawer-viewport,
@@ -346,7 +350,7 @@ dialog:is(.np-drawer-content, [data-np-drawer-content])[open]::backdrop {
   cursor: default;
 }
 
-:is(.np-drawer-panel, [data-np-drawer-panel])[data-np-scrollable] {
+:is(.np-drawer-panel, [data-np-drawer-panel])[data-scrollable] {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;

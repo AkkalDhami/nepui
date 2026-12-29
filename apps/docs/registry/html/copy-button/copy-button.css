@@ -1,0 +1,98 @@
+/* nepui — Copy Button (extends np-button and np-icon-swap) */
+
+:is(.np-copy-button, [data-np-copy-button])
+  :is(.np-icon-swap, [data-np-icon-swap]) {
+  --np-icon-swap-duration: 200ms;
+  --np-icon-swap-easing: cubic-bezier(0, 0, 0.2, 1);
+  --np-icon-swap-scale: 0.7;
+  --np-icon-swap-blur: 2px;
+}
+
+.np-copy-button[data-np-icon-only] {
+  --np-button-height: calc(var(--np-spacing) * 8);
+  --np-button-icon-size: calc(var(--np-spacing) * 4.5);
+  --np-button-bg: transparent;
+  --np-button-color: var(--np-muted-foreground);
+  --np-button-border: transparent;
+  --np-button-hover-bg: var(--np-muted);
+
+  inline-size: calc(var(--np-spacing) * 8);
+  padding: calc(var(--np-spacing) * 1.5);
+}
+
+.np-copy-button[data-np-icon-only]:is([data-size="sm"], [data-size="icon-xs"]) {
+  --np-button-height: calc(var(--np-spacing) * 6);
+  --np-button-icon-size: calc(var(--np-spacing) * 3.5);
+
+  inline-size: calc(var(--np-spacing) * 6);
+}
+
+.np-copy-button[data-np-icon-only]:is([data-size="lg"], [data-size="icon-lg"]) {
+  --np-button-height: calc(var(--np-spacing) * 12);
+  --np-button-icon-size: calc(var(--np-spacing) * 5);
+
+  inline-size: calc(var(--np-spacing) * 12);
+}
+
+.np-copy-button[data-np-icon-only]:hover {
+  --np-button-color: var(--np-accent-foreground);
+}
+
+.np-copy-button[data-np-icon-only]:active {
+  transform: scale(0.97);
+}
+
+.np-copy-button[data-np-icon-only][data-copied] {
+  --np-button-color: var(--np-accent-foreground);
+}
+
+.np-copy-button[data-np-icon-only][data-failed] {
+  --np-button-color: var(--np-destructive);
+}
+
+/* Copied color (for the neutral variants) */
+
+:is(.np-button-outline, .np-button-ghost, .np-button-secondary):is(
+    .np-copy-button,
+    [data-np-copy-button]
+  )[data-copied],
+:is(
+    .np-button[data-variant="outline"],
+    .np-button[data-variant="ghost"],
+    .np-button[data-variant="secondary"]
+  ):is(.np-copy-button, [data-np-copy-button])[data-copied] {
+  --np-button-color: var(--np-accent-foreground);
+}
+
+:is(.np-button-outline, .np-button-ghost, .np-button-secondary):is(
+    .np-copy-button,
+    [data-np-copy-button]
+  )[data-failed],
+:is(
+    .np-button[data-variant="outline"],
+    .np-button[data-variant="ghost"],
+    .np-button[data-variant="secondary"]
+  ):is(.np-copy-button, [data-np-copy-button])[data-failed] {
+  --np-button-color: var(--np-destructive);
+}
+
+.np-copy-status {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.np-copy-button, [data-np-copy-button])
+    :is(.np-icon-swap, [data-np-icon-swap]) {
+    --np-icon-swap-duration: 100ms;
+    --np-icon-swap-scale: 1;
+    --np-icon-swap-blur: 0px;
+  }
+}

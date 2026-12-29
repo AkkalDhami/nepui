@@ -96,7 +96,7 @@
   --np-input-height: calc(var(--np-spacing) * 6);
   --np-input-padding-x: calc(var(--np-spacing) * 2);
   --np-input-font-size: 0.625rem;
-  --np-input-radius: min(var(--np-radius-md), 10px);
+  --np-input-radius: var(--np-radius-md);
 }
 
 .np-input-sm,
@@ -104,7 +104,7 @@
   --np-input-height: calc(var(--np-spacing) * 7);
   --np-input-padding-x: calc(var(--np-spacing) * 2);
   --np-input-font-size: 0.8rem;
-  --np-input-radius: min(var(--np-radius-md), 12px);
+  --np-input-radius: var(--np-radius-md);
 }
 
 .np-input-lg,

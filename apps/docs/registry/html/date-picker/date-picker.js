@@ -128,13 +128,14 @@ function createDatePicker(host) {
       : format.format(from)
   }
 
-  function show(value) {
+  function show(value, overwriteInput = false) {
     const shown = text(value)
     if (label) {
       label.textContent = shown || placeholder
       trigger.setAttribute("data-empty", String(!shown))
     }
-    if (input && document.activeElement !== input) input.value = shown
+    if (input && (overwriteInput || document.activeElement !== input))
+      input.value = shown
     host.toggleAttribute("data-empty", !shown)
   }
 
@@ -146,10 +147,10 @@ function createDatePicker(host) {
   })()
   show(initial)
 
-  host.addEventListener("nepui:calendarchange", (event) => {
+  host.addEventListener("np-calendar-change", (event) => {
     if (event.target !== calendar) return
     const { value } = event.detail
-    show(value)
+    show(value, true)
 
     const done = mode === "single" ? !!value : !!(value && value.to)
     if (done && closeOnSelect && panel.matches(":popover-open"))

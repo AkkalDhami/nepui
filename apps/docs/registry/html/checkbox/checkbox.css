@@ -29,7 +29,7 @@
 .np-checkbox,
 [data-np-checkbox] {
   --np-checkbox-size: 1rem;
-  --np-checkbox-radius: 4px;
+  --np-checkbox-radius: var(--np-radius-sm);
   --np-checkbox-border: var(--np-input, var(--np-border));
   --np-checkbox-bg: transparent;
   --np-checkbox-color: var(--np-primary-foreground);

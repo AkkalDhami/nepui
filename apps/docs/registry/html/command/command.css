@@ -6,12 +6,10 @@
   --np-command-bg: var(--np-popover);
   --np-command-color: var(--np-popover-foreground);
   --np-command-list-max-height: calc(var(--np-spacing) * 72);
-  --np-command-input-height: 2rem;
   --np-command-item-radius: var(--np-radius-md);
   --np-command-icon-size: 1rem;
   --np-command-selected-bg: var(--np-muted);
   --np-command-selected-color: var(--np-foreground);
-  --np-command-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
   --np-command-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
 
   box-sizing: border-box;
@@ -47,33 +45,14 @@
   display: flex;
   align-items: center;
   gap: calc(var(--np-spacing) * 2);
-  height: var(--np-command-input-height);
-  margin: var(--np-spacing);
+  height: fit-content;
   margin-block-end: 0;
-  padding-inline: calc(var(--np-spacing) * 2);
   border: 1px solid
     color-mix(in oklab, var(--np-input, var(--np-border)) 30%, transparent);
   border-radius: var(--np-command-item-radius);
-  background-color: color-mix(
-    in oklab,
-    var(--np-input, var(--np-border)) 30%,
-    transparent
-  );
   transition-property: border-color, box-shadow;
   transition-duration: 150ms;
   transition-timing-function: ease;
-}
-
-:is(.np-command-input-wrapper, [data-np-command-input-wrapper])::before {
-  content: "";
-  flex-shrink: 0;
-  width: var(--np-command-icon-size);
-  height: var(--np-command-icon-size);
-  background-color: currentColor;
-  opacity: 0.5;
-  -webkit-mask: var(--np-command-search-icon) center / contain no-repeat;
-  mask: var(--np-command-search-icon) center / contain no-repeat;
-  pointer-events: none;
 }
 
 :is(.np-command-input-wrapper, [data-np-command-input-wrapper]):focus-within {
@@ -224,7 +203,7 @@
 }
 
 .np-command-dialog {
-  --np-command-dialog-width: 32rem;
+  --np-command-dialog-width: 34rem;
   --np-command-dialog-top: 33%;
   --np-command-backdrop: rgb(0 0 0 / 0.1);
 

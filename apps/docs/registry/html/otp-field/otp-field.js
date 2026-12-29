@@ -12,6 +12,13 @@
     return Array.prototype.slice.call(root.querySelectorAll(inputSelector))
   }
 
+  function firstEmptyIndex(list) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].value === "") return i
+    }
+    return -1
+  }
+
   function clean(root, text) {
     var pattern =
       patterns[root.getAttribute("data-validation")] || patterns.numeric
@@ -60,7 +67,8 @@
   function fill(root, start, text) {
     var list = slots(root)
     var characters = clean(root, text)
-    var index = start
+    var firstEmpty = firstEmptyIndex(list)
+    var index = firstEmpty !== -1 ? Math.min(start, firstEmpty) : start
 
     for (
       var i = 0;
@@ -139,7 +147,15 @@
 
   document.addEventListener("focusin", function (event) {
     var hit = slotOf(event)
-    if (hit) hit.slot.select()
+    if (!hit) return
+
+    var firstEmpty = firstEmptyIndex(hit.list)
+    if (firstEmpty !== -1 && hit.list.indexOf(hit.slot) > firstEmpty) {
+      hit.list[firstEmpty].focus()
+      return
+    }
+
+    hit.slot.select()
   })
 
   function init(root) {

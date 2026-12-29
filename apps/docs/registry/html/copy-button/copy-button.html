@@ -6,9 +6,10 @@
 
     <title>Copy Button - nepui</title>
 
-    <link rel="stylesheet" href="./styles/tokens.css" />
-    <link rel="stylesheet" href="../button/button.css" />
-    <link rel="stylesheet" href="./styles/copy-button.css" />
+    <link rel="stylesheet" href="../styles/tokens.css" />
+    <link rel="stylesheet" href="../styles/button.css" />
+    <link rel="stylesheet" href="../styles/icon-swap.css" />
+    <link rel="stylesheet" href="../styles/copy-button.css" />
   </head>
 
   <body>
@@ -41,6 +42,8 @@
               class="np-button np-copy-button"
               data-variant="outline"
               type="button"
+              command="--copy"
+              commandfor="example-code"
               data-copy-target="#example-code"
             >
               Copy code
@@ -82,6 +85,6 @@
       </section>
     </div>
 
-    <script src="./javascripts/copy-button.js"></script>
+    <script src="../javascripts/copy-button.js"></script>
   </body>
 </html>

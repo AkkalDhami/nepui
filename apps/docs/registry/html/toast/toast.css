@@ -44,7 +44,7 @@
   --np-toast-gap: 0.75rem;
   --np-toast-peek: 0.75rem;
   --np-toast-scale-step: 0.1;
-  --np-toast-radius: var(--np-radius-lg);
+  --np-toast-radius: min(var(--np-radius-lg), 0.875rem);
   --np-toast-bg: var(--np-popover);
   --np-toast-color: var(--np-popover-foreground);
   --np-toast-border: var(--np-border);
