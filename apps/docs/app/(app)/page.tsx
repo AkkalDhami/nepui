@@ -1,5 +1,6 @@
 import { HeroSection } from "@/components/landing/hero-section"
 import { Showcase } from "@/components/landing/showcase"
+import { RegistryShowcase } from "@/components/landing/registry-showcase"
 import { Footer } from "@/components/layouts/footer"
 import { Container } from "@/components/shared/container"
 
@@ -10,6 +11,7 @@ export default function Page() {
         <HeroSection />
         {/* <HeroCentered /> */}
         <Showcase />
+        <RegistryShowcase />
       </Container>
       <Footer />
     </>

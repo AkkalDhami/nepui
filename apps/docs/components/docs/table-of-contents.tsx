@@ -56,7 +56,9 @@ export function TableOfContents({ items }: TableOfContentsProps) {
       transition={{ duration: 0.25, ease: "easeOut" }}
       className="sticky top-20 hidden h-fit w-46 shrink-0 xl:block"
     >
-      <p className="mb-4 text-sm font-medium">On this page</p>
+      <p className="mb-4 text-sm font-medium text-muted-foreground capitalize">
+        On this page
+      </p>
 
       <AnchorProvider toc={filtered}>
         <TocList items={filtered} />

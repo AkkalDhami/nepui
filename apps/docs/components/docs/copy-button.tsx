@@ -20,7 +20,10 @@ const sizeMap: Record<SizeVariant, { button: string; icon: number }> = {
 }
 
 const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
-  ({ value, size = "default", className, onClick, ...props }, ref) => {
+  (
+    { value, size = "default", className, children, onClick, ...props },
+    ref
+  ) => {
     const { copy, copied } = useCopyToClipboard()
 
     const handleCopy = (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -42,10 +45,12 @@ const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
         className={cn(
           "relative inline-flex size-8 cursor-pointer items-center justify-center rounded-md p-1.5 text-muted-foreground transition-all duration-200 ease-out hover:bg-muted hover:text-accent-foreground active:scale-[0.97] disabled:pointer-events-none disabled:opacity-100",
           buttonSize,
+          children && "w-full gap-2",
           className
         )}
         {...props}
       >
+        {children}
         <div
           className={cn(
             "transition-all duration-200",
@@ -66,7 +71,8 @@ const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
             "absolute transition-all duration-200",
             copied
               ? "scale-0 opacity-0 blur-[2px]"
-              : "scale-100 opacity-100 blur-none"
+              : "scale-100 opacity-100 blur-none",
+            children && "relative"
           )}
         >
           <CopyIcon size={iconSize} strokeWidth={2} aria-hidden="true" />
