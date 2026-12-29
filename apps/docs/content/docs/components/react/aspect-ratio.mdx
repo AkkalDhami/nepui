@@ -61,8 +61,16 @@ import { AspectRatio } from "@/components/nepui/aspect-ratio"
 ```
 
 ```tsx
-<AspectRatio ratio={16 / 9}>
-  <img src="..." alt="Image" style={{ borderRadius: "var(--np-radius-md)" }} />
+<AspectRatio ratio={16 / 9} className="rounded-md">
+  <img src="..." alt="Image" />
+</AspectRatio>
+```
+
+Apply rounding to the `AspectRatio` wrapper. Direct `img`, `video` and `iframe` children inherit its radius and are clipped to the rounded box. Use a square ratio with `rounded-full` for a circular image:
+
+```tsx
+<AspectRatio ratio={1} className="rounded-full">
+  <img src="..." alt="Image" />
 </AspectRatio>
 ```
 

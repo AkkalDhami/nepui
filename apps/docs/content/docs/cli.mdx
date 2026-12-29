@@ -12,6 +12,12 @@ npx nepui@latest init --target react
 npx nepui@latest init --target html
 ```
 ```bash
+npx nepui@latest init --target react --preset n3HremVE
+```
+```bash
+npx nepui@latest init --target html --preset nCxwo9Pg
+```
+```bash
 npx nepui@latest init --target react --src .
 ```
 ```bash
@@ -26,12 +32,14 @@ No separate install step is required. Run the CLI on demand with `npx`, or pin a
 ## Initialize a project
 
 ```bash
-npx nepui@latest init [directory] [--target <html|react>] [--src <path>]
+npx nepui@latest init [directory] [--target <html|react>] [--src <path>] [--preset <code>]
 ```
 
 `init` creates `nepui.json` in the selected project directory and writes the
 base token stylesheet under the configured source root. If `--target` or
 `--src` is omitted, the CLI prompts for it. The source root defaults to `.`.
+Use `--preset` to generate a theme from the compact code shown on the
+[Create page](https://nepui.vercel.app/create).
 
 Examples:
 
@@ -62,15 +70,19 @@ npx nepui@latest init
 Without options, the CLI prompts for a target and source root and uses the
 current directory. A positional directory selects a different project root.
 
-The generated configuration looks like this:
+The generated configuration looks like this when a preset is used:
 
 ```json
 {
   "$schema": "https://nepui.vercel.app/schema.json",
   "target": "react",
-  "src": "./src"
+  "src": "./src",
+  "preset": "n3HremVE"
 }
 ```
+
+The `preset` property is optional. Without `--preset`, `init` keeps the default
+registry-token behavior and does not add it to the configuration.
 
 For React projects, it writes the base token file to `components/nepui/tokens.css`.
 For HTML projects, it writes it to `styles/tokens.css`.
@@ -78,6 +90,28 @@ Both paths are relative to the configured `src` directory. For example, with
 `"src": "./src"`, React tokens are written to `src/components/nepui/tokens.css`.
 
 React initialization also installs the required dependencies for the project when needed.
+
+## Apply a theme preset
+
+Create a theme on the [Create page](https://nepui.vercel.app/create), then choose
+**Get code** to copy the install command or compact preset code.
+
+```bash
+npx nepui@latest init --target react --src ./src --preset n3HremVE
+```
+```bash
+npx nepui@latest init --target html --src ./src --preset nCxwo9Pg
+```
+
+A preset generates the complete light, dark, and OS-level dark `tokens.css`
+locally, so preset initialization does not fetch tokens from the registry. The
+CLI validates the code before prompting, installing dependencies, or writing
+files, then stores its canonical compact form in `nepui.json`.
+
+Preset codes are reversible encoded settings, not hashes or encryption. They
+contain the base, theme or custom color, radius, density, shadow, and tint
+options. Legacy `np1.*` codes are accepted and migrated to the compact format.
+An invalid code fails without changing the project.
 
 ## Install components
 
@@ -147,6 +181,7 @@ By default, the CLI lists components for the `html` target. Plain output is an a
 | `-h, --help` | Show help for `nepui` or any subcommand |
 | `init --target` | Select the project target |
 | `init --src` | Set the source root, relative to the project directory |
+| `init --preset` | Generate tokens from a compact Create-page preset code |
 | `add --target` | Override the target from `nepui.json` |
 | `list --target` | Select the target for listing components |
 | `list --json` | Print the JSON object to stdout |
