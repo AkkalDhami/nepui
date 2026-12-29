@@ -44,16 +44,12 @@ export function ControlsCard() {
     <Card>
       <CardContent className="flex flex-col gap-4">
         <div className="flex flex-wrap gap-2 sm:gap-4">
-          <Button className={"np-button-rounded"}>
+          <Button>
             Button
             <ArrowRightIcon />
           </Button>
-          <Button variant="secondary" className={"np-button-rounded"}>
-            Secondary
-          </Button>
-          <Button variant="outline" className={"np-button-rounded"}>
-            Outline
-          </Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="outline">Outline</Button>
         </div>
 
         <InputGroup>
@@ -68,7 +64,7 @@ export function ControlsCard() {
 
         <Textarea placeholder="Message" aria-label="Message" />
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Badge>Badge</Badge>
           <Badge variant="secondary">Secondary</Badge>
           <RadioGroup

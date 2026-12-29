@@ -42,14 +42,8 @@ const formats = [
 
 export function ColorPickerCard() {
   const [format, setFormat] = React.useState<ColorFormat>("hex")
-  const [color, setColor] = React.useState<string>("#0a0a0a")
   return (
-    <Card
-      style={{
-        background: color,
-        filter: "grayscale(100%)",
-      }}
-    >
+    <Card>
       <CardContent>
         <ColorPicker
           defaultValue="#0ea5e9"
@@ -58,7 +52,6 @@ export function ColorPickerCard() {
           style={{
             width: "100%",
           }}
-          onValueChange={(value) => setColor(value)}
         >
           <Select
             items={formats}
