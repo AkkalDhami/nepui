@@ -2,8 +2,8 @@
 
 import * as React from "react"
 import { CodeIcon, DownloadSimpleIcon } from "@phosphor-icons/react"
-import { Button } from "@/registry/react/button"
-import { CopyButton } from "@/registry/react/copy-button"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogClose,
@@ -12,10 +12,9 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/registry/react/dialog"
+} from "@/components/ui/dialog"
 import type { ThemeState } from "@/lib/theme-generator/data"
 import {
-  decodePreset,
   encodePreset,
   fullCss,
   overridesCss,
@@ -31,7 +30,8 @@ import {
   CodeBlockLine,
   CodeBlockTitle,
 } from "@/registry/react/code-block"
-import { getIconForLanguageExtension } from "../icons"
+import { LanguageIcons, getIconForLanguageExtension } from "@/components/icons"
+import PackageManagerTabs from "@/components/docs/package-manager-tabs"
 
 function download(value: string, filename: string) {
   const url = URL.createObjectURL(new Blob([value], { type: "text/css" }))
@@ -75,7 +75,6 @@ function TerminalIcon() {
 
 export function Output({
   state,
-  onApply,
   open,
   onOpenChange,
 }: {
@@ -87,24 +86,15 @@ export function Output({
   const [tab, setTab] = React.useState<"tokens.css" | "overrides">("tokens.css")
   const [target, setTarget] = React.useState<Target>("react")
   const [message, setMessage] = React.useState("")
-  const [draft, setDraft] = React.useState<string | null>(null)
-  const presetFormId = React.useId()
-  const presetHelpId = React.useId()
-  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(
-    undefined
-  )
 
   const css = tab === "tokens.css" ? fullCss(state) : overridesCss(state)
   const code = encodePreset(state)
   const command = `npx nepui@latest init --target ${target} --preset ${code}`
-  const destination = targets[target]
 
   const lines = useHighlightedCode(css, "css")
 
   const say = (text: string) => {
     setMessage(text)
-    clearTimeout(timer.current)
-    timer.current = setTimeout(() => setMessage(""), 2400)
   }
 
   const copy = async (value: string) => {
@@ -118,19 +108,8 @@ export function Output({
   }
 
   const changeOpen = (next: boolean) => {
-    if (!next) setDraft(null)
     onOpenChange(next)
   }
-
-  const applyCode = () => {
-    const next = decodePreset(draft ?? code, state)
-    if (!next) return say("That code is not valid.")
-    onApply(next)
-    setDraft(null)
-    say("Applied")
-  }
-
-  React.useEffect(() => () => clearTimeout(timer.current), [])
 
   return (
     <section className="tg-out" aria-label="Generated tokens">
@@ -212,13 +191,13 @@ export function Output({
       </div>
 
       <Dialog open={open} onOpenChange={changeOpen}>
-        <DialogContent className="tg-code-dialog">
+        <DialogContent className="max-h-[85vh] overflow-y-auto sm:max-w-2xl">
           <DialogHeader className="tg-code-dialog-header">
             <div className="tg-code-title-row">
               <span className="tg-code-mark" aria-hidden="true">
                 <TerminalIcon />
               </span>
-              <div>
+              <div className="space-y-1">
                 <DialogTitle render={<h1 />}>Install your theme</DialogTitle>
                 <DialogDescription>
                   Add this exact look to your project with the nepui CLI.
@@ -231,117 +210,59 @@ export function Output({
             className="tg-install-section"
             aria-labelledby="tg-target-title"
           >
-            <div className="tg-section-heading">
-              <span className="tg-step" aria-hidden="true">
-                1
-              </span>
-              <div>
-                <h2 id="tg-target-title">Choose your target</h2>
-                <p>The preset works with either registry.</p>
-              </div>
-            </div>
-
-            <Tabs
-              className="tg-target-tabs"
-              value={target}
-              onValueChange={(value) => setTarget(value as Target)}
+            <div
+              className="grid gap-3 sm:grid-cols-2"
+              role="radiogroup"
+              aria-label="Installation target"
             >
-              <TabsList variant="line" aria-label="Installation target">
-                <TabsTrigger value="react">React</TabsTrigger>
-                <TabsTrigger value="html">HTML</TabsTrigger>
-              </TabsList>
-              <TabsContent value="react">
-                <div className="tg-target-panel">
-                  <p>{targets.react.description}</p>
-                  <code>src/{targets.react.path}</code>
-                </div>
-              </TabsContent>
-              <TabsContent value="html">
-                <div className="tg-target-panel">
-                  <p>{targets.html.description}</p>
-                  <code>src/{targets.html.path}</code>
-                </div>
-              </TabsContent>
-            </Tabs>
-
-            <div className="tg-terminal">
-              <div className="tg-terminal-bar">
-                <span className="tg-terminal-dots" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <span>Terminal</span>
-                <CopyButton
-                  value={command}
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label="Copy install command"
-                  autoFocus
-                />
-              </div>
-              <pre
-                tabIndex={0}
-                role="region"
-                aria-label={`${destination.label} install command`}
-              >
-                <code>
-                  <span aria-hidden="true">$</span> {command}
-                </code>
-              </pre>
+              {(Object.keys(targets) as Target[]).map((key) => {
+                const item = targets[key]
+                const active = target === key
+                return (
+                  <label
+                    key={key}
+                    data-checked={active || undefined}
+                    className={cn(
+                      "flex cursor-pointer items-start gap-3 rounded-xl border bg-card p-3 text-left transition-colors",
+                      "hover:bg-muted/50 has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
+                      active
+                        ? "border-primary/40 bg-primary/5 ring-1 ring-primary/30"
+                        : "border-border"
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name="tg-target"
+                      value={key}
+                      checked={active}
+                      onChange={() => setTarget(key)}
+                      className="sr-only"
+                    />
+                    <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-background [&_svg]:size-4">
+                      {key === "react" ? (
+                        <LanguageIcons.tsx />
+                      ) : (
+                        <LanguageIcons.html />
+                      )}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-medium text-foreground">
+                        {item.label}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-muted-foreground">
+                        {item.description}
+                      </span>
+                      <code className="mt-1 block truncate font-mono text-[0.6875rem] text-muted-foreground">
+                        src/{item.path}
+                      </code>
+                    </span>
+                  </label>
+                )
+              })}
             </div>
 
-            <div className="tg-file-destination">
-              <span>Token file</span>
-              <code>src/{destination.path}</code>
-              <small>Created alongside nepui.json.</small>
-            </div>
+            <PackageManagerTabs command={command} className="border-border" />
           </section>
-
-          <form
-            id={presetFormId}
-            className="tg-preset-form"
-            onSubmit={(event) => {
-              event.preventDefault()
-              applyCode()
-            }}
-          >
-            <div className="tg-section-heading">
-              <span className="tg-step" aria-hidden="true">
-                2
-              </span>
-              <div>
-                <h2>Reuse or apply a preset</h2>
-                <p>Share the compact code without embedding any CSS.</p>
-              </div>
-            </div>
-
-            <div className="tg-dialog-field">
-              <label className="tg-dialog-label" htmlFor="tg-preset-code">
-                Preset code
-              </label>
-              <div className="tg-commandbox">
-                <input
-                  id="tg-preset-code"
-                  value={draft ?? code}
-                  onChange={(event) => setDraft(event.target.value)}
-                  spellCheck={false}
-                  aria-describedby={presetHelpId}
-                />
-                <CopyButton
-                  value={draft ?? code}
-                  size="sm"
-                  aria-label="Copy preset code"
-                >
-                  Copy code
-                </CopyButton>
-              </div>
-              <p className="tg-dialog-help" id={presetHelpId}>
-                Paste another preset code here and choose Apply code to preview
-                it in your theme generator.
-              </p>
-            </div>
-          </form>
 
           <span className="tg-msg tg-dialog-message" role="status">
             {message}
@@ -350,14 +271,11 @@ export function Output({
           <DialogFooter>
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               onClick={() => download(css, "tokens.css")}
             >
               <DownloadSimpleIcon aria-hidden />
               Download CSS
-            </Button>
-            <Button type="submit" form={presetFormId} variant="outline">
-              Apply code
             </Button>
             <DialogClose render={<Button />}>Done</DialogClose>
           </DialogFooter>
