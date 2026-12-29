@@ -56,6 +56,7 @@ export async function ComponentPreview({
       "alert-dialog",
       "context-menu",
       "hover-card",
+      "copy-button",
       "code-block",
       "icon-swap",
       "color-picker",
@@ -64,6 +65,7 @@ export async function ComponentPreview({
       "file-input",
       "gradient-text",
       "navigation-menu",
+      "word-rotate",
     ]
 
     const componentName = groupedComponents.includes(
