@@ -11,6 +11,26 @@ Tailwind CSS or a separate runtime component package.
 Use the [CLI](/docs/cli) to initialize your project and add components. It
 requires Node.js 18 or later and runs on demand with `npx`.
 
+## Start from a theme preset
+
+Open the [Create page](https://nepui.vercel.app/create) to customize a theme,
+preview it in light and dark mode, and choose **Get code**. Copy the generated
+CLI command or use the compact preset code directly:
+
+```bash
+npx nepui@latest init --target react --src ./src --preset n3HremVE
+```
+```bash
+npx nepui@latest init --target html --src ./src --preset nCxwo9Pg
+```
+
+The CLI generates the complete `tokens.css` locally and saves the canonical
+preset code in `nepui.json`. React tokens are written to
+`src/components/nepui/tokens.css`; HTML tokens are written to
+`src/styles/tokens.css` when `--src ./src` is used. Preset codes are reversible
+encoded settings, not encrypted CSS, and the same code works in the Create-page
+URL and dialog. See the [CLI guide](/docs/cli#apply-a-theme-preset) for details.
+
 ## tokens.css
 
 ```css title="tokens.css"

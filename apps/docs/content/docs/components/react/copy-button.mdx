@@ -1,0 +1,187 @@
+---
+title: Copy Button
+description: Copy text, form values, or an element’s content with accessible success and failure feedback.
+contributor:
+  - name: Akkal Dhami
+    url: https://www.akkal.com.np
+    avatar: https://github.com/akkaldhami.png
+---
+
+<ComponentPreview name="copy-button-demo" />
+
+---
+
+## Installation
+
+<ManualInstallation
+  name="copy-button"
+  target="react"
+  cli={
+    <ReactCodeBlockCommand
+      shadcn="npx shadcn@latest add https://nepui.vercel.app/r/react/copy-button.json"
+      nepui="npx nepui@latest add copy-button"
+    />
+  }
+  manual={
+    <Steps>
+      <Step>Install the required dependencies:</Step>
+      <PackageManagerTabs command="npm install @base-ui/react class-variance-authority cn" className="mt-6"/>
+
+      <Step>Install the required nepui dependencies:</Step>
+      <PackageManagerTabs command="npx nepui@latest add icon-swap button" className="mt-6"/>
+
+      <Step>Copy and paste the following code into your project.</Step>
+      <ComponentSource
+        target="react"
+        name="copy-button"
+        title="components/nepui/copy-button/copy-button.css"
+        fileTarget="components/nepui/copy-button/copy-button.css"
+      />
+      <ComponentSource
+        target="react"
+        name="copy-button"
+        title="components/nepui/copy-button/copy-button.tsx"
+        fileTarget="components/nepui/copy-button/copy-button.tsx"
+      />
+      <ComponentSource
+        target="react"
+        name="copy-button"
+        title="components/nepui/copy-button/index.ts"
+        fileTarget="components/nepui/copy-button/index.ts"
+      />
+      <ComponentSource
+        target="react"
+        name="copy-button"
+        title="hooks/use-copy-to-clipboard.ts"
+        fileTarget="hooks/use-copy-to-clipboard.ts"
+      />
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+
+}
+/>
+
+The CLI also installs the Button and Icon Swap registry dependencies.
+
+---
+
+## Usage
+
+```tsx
+import { CopyButton } from "@/components/nepui/copy-button"
+```
+
+Pass a literal string or a function that returns the text at click time. The
+button keeps its normal keyboard and focus behavior while the feedback is shown.
+
+```tsx
+<CopyButton value="npx nepui@latest add copy-button">
+  Copy command
+</CopyButton>
+
+<CopyButton value={() => location.href}>Copy page URL</CopyButton>
+```
+
+### Copy from a target
+
+Use `target` with a ref or CSS selector to copy an element’s text. Inputs and
+textareas copy their `.value`; other elements copy their `textContent`. `value`
+takes precedence when both props are set.
+
+```tsx
+"use client"
+
+import { useRef } from "react"
+import { CopyButton } from "@/components/nepui/copy-button"
+
+export function InstallCommand() {
+  const command = useRef<HTMLPreElement>(null)
+
+  return (
+    <div>
+      <pre ref={command}>
+        <code>npm install</code>
+      </pre>
+      <CopyButton target={command} aria-label="Copy install command" />
+    </div>
+  )
+}
+```
+
+### Icon only
+
+Omit `children` to render an icon-only button. Always provide an `aria-label`
+when there is no visible text.
+
+```tsx
+<CopyButton value="npm install" aria-label="Copy npm install command" />
+```
+
+---
+
+## Rounded
+
+Use `className="rounded-full"` for a pill-shaped text button or a circular
+icon-only button.
+
+<ComponentPreview name="copy-button-rounded" />
+
+```tsx
+<CopyButton value="npm install" className="rounded-full">
+  Copy command
+</CopyButton>
+
+<CopyButton
+  value="npm install"
+  className="rounded-full"
+  aria-label="Copy npm install command"
+/>
+```
+
+---
+
+## Feedback
+
+The icon and visible label swap to show success or failure, and a visually
+hidden `role="status"` region announces the result. No tooltip is displayed.
+The button stays enabled, and repeated messages are announced again.
+
+Use `copiedText`, `failedText`, and `timeout` to customize the feedback, or use
+`onCopy` and `onCopyError` to react to the result.
+
+```tsx
+<CopyButton
+  value="Hello"
+  copiedText="Copied!"
+  failedText="Try again"
+  timeout={2500}
+  onCopy={(text) => console.log("Copied", text)}
+  onCopyError={(text) => console.error("Could not copy", text)}
+>
+  Copy greeting
+</CopyButton>
+```
+
+The Clipboard API requires a secure context. If permission is denied or the API
+is unavailable, the hook tries a temporary textarea fallback before showing the
+failure state.
+
+---
+
+## API Reference
+
+| Prop          | Type                                       | Default         |
+| ------------- | ------------------------------------------ | --------------- |
+| `value`       | `string \| (() => string)`                 | -               |
+| `target`      | `string \| RefObject<HTMLElement \| null>` | -               |
+| `copiedText`  | `string`                                   | `"Copied"`      |
+| `failedText`  | `string`                                   | `"Copy failed"` |
+| `timeout`     | `number`                                   | `2000`          |
+| `variant`     | Button `variant`                           | `"outline"`     |
+| `size`        | Button `size`                              | `"default"`     |
+| `onCopy`      | `(text: string) => void`                   | -               |
+| `onCopyError` | `(text: string) => void`                   | -               |
+
+All other props are inherited from the native `button` element. When `children`
+is omitted and `size` is not set, the button uses the Button `icon` size.
