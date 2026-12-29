@@ -90,7 +90,7 @@ export async function loadHighlighter(language: string) {
           lang,
           themes: {
             light: "github-light",
-            dark: "github-dark",
+            dark: "vesper",
           },
           defaultColor: false,
           grammarState: state,
