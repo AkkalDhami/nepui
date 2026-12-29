@@ -9,6 +9,7 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   splitting: false,
+  noExternal: ["@nepui/presets"],
   minify: false,
   // shims: true,
   banner: {
