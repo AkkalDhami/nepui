@@ -10,8 +10,8 @@
   --np-tabs-trigger-justify: center;
   --np-tabs-indicator-inset-block: auto calc(var(--np-spacing) * -1.25);
   --np-tabs-indicator-inset-inline: 0 0;
-  --np-tabs-indicator-width: auto;
-  --np-tabs-indicator-height: 0.125rem;
+  --np-tabs-indicator-block-size: 0.125rem;
+  --np-tabs-indicator-inline-size: 0px;
 
   box-sizing: border-box;
   display: flex;
@@ -28,14 +28,15 @@
   --np-tabs-trigger-justify: flex-start;
   --np-tabs-indicator-inset-block: 0 0;
   --np-tabs-indicator-inset-inline: auto calc(var(--np-spacing) * -1);
-  --np-tabs-indicator-width: 0.125rem;
-  --np-tabs-indicator-height: auto;
+  --np-tabs-indicator-block-size: 0px;
+  --np-tabs-indicator-inline-size: 0.125rem;
 }
 
 .np-tabs-list,
 [data-np-tabs-list] {
   --np-tabs-list-bg: var(--np-muted);
   --np-tabs-list-radius: var(--np-radius-md);
+  --np-tabs-trigger-radius: var(--np-radius-sm);
   --np-tabs-list-padding: 3px;
   --np-tabs-list-gap: 0px;
   --np-tabs-color: color-mix(in oklab, var(--np-foreground) 60%, transparent);
@@ -49,13 +50,21 @@
 
   box-sizing: border-box;
   display: inline-flex;
+  flex: none;
+  flex-wrap: nowrap;
   flex-direction: var(--np-tabs-list-direction, row);
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--np-tabs-list-gap);
   width: fit-content;
+  max-inline-size: 100%;
   height: var(--np-tabs-list-height, calc(var(--np-spacing) * 8));
   padding: var(--np-tabs-list-padding);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: var(--np-tabs-list-padding);
+  scrollbar-width: none;
   border-radius: var(--np-tabs-list-radius);
   background-color: var(--np-tabs-list-bg);
   color: var(--np-muted-foreground);
@@ -65,11 +74,40 @@
 :is(.np-tabs-list, [data-np-tabs-list])[data-variant="line"] {
   --np-tabs-list-bg: transparent;
   --np-tabs-list-radius: 0;
+  --np-tabs-list-padding: 0px;
   --np-tabs-list-gap: calc(var(--np-spacing) * 1);
   --np-tabs-active-bg: transparent;
   --np-tabs-active-border: transparent;
   --np-tabs-active-shadow: 0 0 #0000;
+  --np-tabs-indicator-inset-block: auto 0;
+  --np-tabs-indicator-inset-inline: 0 0;
   --np-tabs-indicator-active-opacity: 1;
+}
+
+:is(.np-tabs-list, [data-np-tabs-list]).rounded-full:not(
+    .np-tabs-line,
+    [data-variant="line"]
+  ) {
+  --np-tabs-list-radius: var(--np-radius-full, 9999px);
+  --np-tabs-trigger-radius: var(--np-radius-full, 9999px);
+}
+
+:is(.np-tabs-list, [data-np-tabs-list])::-webkit-scrollbar {
+  display: none;
+}
+
+:is(.np-tabs-vertical, [data-np-tabs][data-orientation="vertical"])
+  :is(.np-tabs-list, [data-np-tabs-list]) {
+  max-inline-size: none;
+  max-block-size: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+:is(.np-tabs-vertical, [data-np-tabs][data-orientation="vertical"])
+  :is(.np-tabs-line, [data-np-tabs-list][data-variant="line"]) {
+  --np-tabs-indicator-inset-block: 0 0;
+  --np-tabs-indicator-inset-inline: auto 0;
 }
 
 .np-tabs-trigger,
@@ -78,14 +116,13 @@
   --np-tabs-trigger-padding: calc(var(--np-spacing) * 0.5)
     calc(var(--np-spacing) * 1.5);
   --np-tabs-trigger-gap: calc(var(--np-spacing) * 1.5);
-  --np-tabs-trigger-radius: var(--np-radius-sm);
   --np-tabs-trigger-font-size: 0.875rem;
   --np-tabs-icon-size: 1rem;
 
   position: relative;
   box-sizing: border-box;
   display: inline-flex;
-  flex: 1 1 0%;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: var(--np-tabs-trigger-justify, center);
   gap: var(--np-tabs-trigger-gap);
@@ -94,7 +131,7 @@
   margin: 0;
   padding: var(--np-tabs-trigger-padding);
   border: 1px solid transparent;
-  border-radius: var(--np-tabs-trigger-radius);
+  border-radius: var(--np-tabs-trigger-radius, var(--np-radius-sm));
   background-color: transparent;
   box-shadow: none;
   outline: none;
@@ -167,9 +204,10 @@
     auto calc(var(--np-spacing) * -1.25)
   );
   inset-inline: var(--np-tabs-indicator-inset-inline, 0 0);
-  width: var(--np-tabs-indicator-width, auto);
-  height: var(--np-tabs-indicator-height, 0.125rem);
-  background-color: var(--np-tabs-indicator-color);
+  border-block-end: var(--np-tabs-indicator-block-size, 0.125rem) solid
+    var(--np-tabs-indicator-color);
+  border-inline-end: var(--np-tabs-indicator-inline-size, 0px) solid
+    var(--np-tabs-indicator-color);
   opacity: 0;
   pointer-events: none;
   transition: opacity 150ms ease;

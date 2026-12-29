@@ -13,6 +13,7 @@
   --np-timeline-marker-complete-bg: var(--np-primary);
   --np-timeline-marker-complete-color: var(--np-primary-foreground);
   --np-timeline-marker-current-color: var(--np-primary);
+  --np-timeline-radius: min(var(--np-radius-md), 1.25rem);
 
   display: flex;
   flex-direction: column;
@@ -34,7 +35,7 @@
   column-gap: var(--np-timeline-gap);
   align-content: start;
   padding-block-end: var(--np-timeline-item-gap);
-  border-radius: var(--np-radius-md);
+  border-radius: var(--np-timeline-radius);
   outline: none;
 }
 
@@ -70,7 +71,7 @@
   width: var(--np-timeline-marker-size);
   height: var(--np-timeline-marker-size);
   border: 2px solid var(--np-timeline-marker-border-color);
-  border-radius: 9999px;
+  border-radius: var(--np-timeline-radius);
   background: var(--np-timeline-marker-bg);
   color: var(--np-timeline-marker-color);
 }

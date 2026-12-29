@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { Button, ButtonSize, ButtonVariant } from "@/registry/react/button"
+import { IconSwap, IconSwapItem } from "@/registry/react/icon-swap"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { cn } from "cn"
 
@@ -10,32 +11,42 @@ import "./copy-button.css"
 function CopyIcon() {
   return (
     <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
       fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path
-        d="M5.5 5.5V3.75A1.75 1.75 0 0 1 7.25 2h5A1.75 1.75 0 0 1 14 3.75v5A1.75 1.75 0 0 1 12.25 10.5H10.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <rect
-        x="2"
-        y="5.5"
-        width="8.5"
-        height="8.5"
-        rx="1.75"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
+      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
     </svg>
   )
 }
 
 function CheckIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  )
+}
+
+function ErrorIcon() {
   return (
     <svg
       width="16"
@@ -44,13 +55,12 @@ function CheckIcon() {
       fill="none"
       aria-hidden="true"
     >
+      <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.5" />
       <path
-        d="M3 8.5l3.25 3.25L13 4.75"
-        pathLength={1}
+        d="M8 4.75v3.5M8 11h.01"
         stroke="currentColor"
         strokeWidth="1.75"
         strokeLinecap="round"
-        strokeLinejoin="round"
       />
     </svg>
   )
@@ -93,6 +103,7 @@ export interface CopyButtonProps extends Omit<
   /** Element to copy from: a ref or a CSS selector. Ignored if `value` is set. */
   target?: CopyTarget
   copiedText?: string
+  failedText?: string
   /** How long the copied state stays visible, in ms. */
   timeout?: number
   variant?: ButtonVariant
@@ -108,6 +119,7 @@ export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
       target,
       children,
       copiedText = "Copied",
+      failedText = "Copy failed",
       timeout = 2000,
       variant = "outline",
       size = "default",
@@ -120,16 +132,37 @@ export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
     },
     ref
   ) => {
-    const { copied, copy } = useCopyToClipboard(timeout)
+    const { copied, error, copy } = useCopyToClipboard(timeout)
+    const [feedback, setFeedback] = React.useState<string | null>(null)
+    const lastMessage = React.useRef("")
+    const feedbackTimer = React.useRef<ReturnType<typeof setTimeout> | null>(
+      null
+    )
+
+    React.useEffect(
+      () => () => {
+        if (feedbackTimer.current) clearTimeout(feedbackTimer.current)
+      },
+      []
+    )
 
     const handleClick = async (event: React.MouseEvent<HTMLButtonElement>) => {
       onClick?.(event)
       if (event.defaultPrevented) return
 
       const text = resolveText(value, target)
-      if (text == null) return
+      if (!text) return
 
       const ok = await copy(text)
+      const message = ok ? copiedText : failedText
+
+      setFeedback(
+        message === lastMessage.current ? `${message}\u00A0` : message
+      )
+      lastMessage.current = message
+
+      if (feedbackTimer.current) clearTimeout(feedbackTimer.current)
+      feedbackTimer.current = setTimeout(() => setFeedback(null), timeout)
 
       if (ok) onCopy?.(text)
       else onCopyError?.(text)
@@ -140,35 +173,59 @@ export const CopyButton = React.forwardRef<HTMLButtonElement, CopyButtonProps>(
       (typeof children === "string" ? children : "Copy to clipboard")
 
     return (
-      <Button
-        ref={ref}
-        variant={variant}
-        size={size}
-        className={cn("np-copy-button", className)}
-        data-copied={copied ? "" : undefined}
-        aria-label={copied ? copiedText : label}
-        onClick={handleClick}
-        {...props}
-      >
-        {/* Icon stack */}
-        <span data-np-icon-stack>
-          {/* Copy icon */}
-          <span data-copy-icon>
-            <CopyIcon />
-          </span>
-          {/* Copied icon */}
-          <span data-copied-icon>
-            <CheckIcon />
-          </span>
-        </span>
+      <>
+        <Button
+          ref={ref}
+          type="button"
+          variant={variant}
+          size={children == null && size === "default" ? "icon" : size}
+          data-size={children == null ? size : undefined}
+          data-np-icon-only={children == null ? "" : undefined}
+          className={cn("np-copy-button", className)}
+          data-copied={copied ? "" : undefined}
+          data-failed={error ? "" : undefined}
+          aria-label={copied ? copiedText : error ? failedText : label}
+          onClick={handleClick}
+          {...props}
+        >
+          <IconSwap>
+            {copied ? (
+              <IconSwapItem key="copied">
+                <CheckIcon />
+              </IconSwapItem>
+            ) : error ? (
+              <IconSwapItem key="failed">
+                <ErrorIcon />
+              </IconSwapItem>
+            ) : (
+              <IconSwapItem key="copy">
+                <CopyIcon />
+              </IconSwapItem>
+            )}
+          </IconSwap>
 
-        {children != null && (
-          <span data-np-label-stack>
-            <span data-copy-label>{children}</span>
-            <span data-copied-label>{copiedText}</span>
-          </span>
-        )}
-      </Button>
+          {children != null && (
+            <IconSwap>
+              {copied ? (
+                <IconSwapItem key="copied">{copiedText}</IconSwapItem>
+              ) : error ? (
+                <IconSwapItem key="failed">{failedText}</IconSwapItem>
+              ) : (
+                <IconSwapItem key="copy">{children}</IconSwapItem>
+              )}
+            </IconSwap>
+          )}
+        </Button>
+
+        <span
+          className="np-copy-status"
+          data-failed={error ? "" : undefined}
+          role="status"
+          aria-atomic="true"
+        >
+          {feedback}
+        </span>
+      </>
     )
   }
 )

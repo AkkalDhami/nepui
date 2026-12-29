@@ -188,7 +188,7 @@
   --np-button-font-size: 0.75rem;
   --np-button-gap: calc(var(--np-spacing) * 1.5);
   --np-button-icon-size: calc(var(--np-spacing) * 3);
-  --np-button-radius: min(var(--np-radius-md), 10px);
+  --np-button-radius: var(--np-radius-md);
 }
 
 .np-button-sm,
@@ -199,7 +199,7 @@
   --np-button-font-size: 0.8rem;
   --np-button-gap: calc(var(--np-spacing) * 1.5);
   --np-button-icon-size: calc(var(--np-spacing) * 3.5);
-  --np-button-radius: min(var(--np-radius-md), 12px);
+  --np-button-radius: var(--np-radius-md);
 }
 
 .np-button-lg,
@@ -232,14 +232,14 @@
 :is(.np-button, [data-np-button])[data-size="icon-xs"] {
   --np-button-height: calc(var(--np-spacing) * 6);
   --np-button-icon-size: calc(var(--np-spacing) * 3);
-  --np-button-radius: min(var(--np-radius-md), 10px);
+  --np-button-radius: var(--np-radius-md);
 }
 
 .np-button-icon-sm,
 :is(.np-button, [data-np-button])[data-size="icon-sm"] {
   --np-button-height: calc(var(--np-spacing) * 7);
   --np-button-icon-size: calc(var(--np-spacing) * 3.5);
-  --np-button-radius: min(var(--np-radius-md), 12px);
+  --np-button-radius: var(--np-radius-md);
 }
 
 .np-button-icon-lg,
@@ -261,6 +261,12 @@
     :is(.np-button, [data-np-button])[data-size="icon-sm"]
   ) {
   --np-button-radius: var(--np-radius-md);
+}
+
+/* Shape overrides come after every size and button-group radius. */
+:is(.np-button, [data-np-button]):is(.rounded-full, .np-button-rounded) {
+  --np-button-radius: var(--np-radius-full, 9999px);
+  border-radius: var(--np-button-radius);
 }
 
 @media (prefers-reduced-motion: reduce) {

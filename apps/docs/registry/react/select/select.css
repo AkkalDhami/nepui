@@ -115,7 +115,7 @@ select:is(.np-select, [data-np-select]):has(> option[value=""]:checked) {
 .np-select-xs,
 :is(.np-select, [data-np-select])[data-size="xs"] {
   --np-select-height: calc(var(--np-spacing) * 6);
-  --np-select-radius: min(var(--np-radius-md), 10px);
+  --np-select-radius: var(--np-radius-md);
   --np-select-font-size: 0.75rem;
   --np-select-padding-start: calc(var(--np-spacing) * 2);
   --np-select-padding-end: calc(var(--np-spacing) * 1.5);
@@ -126,7 +126,7 @@ select:is(.np-select, [data-np-select]):has(> option[value=""]:checked) {
 .np-select-sm,
 :is(.np-select, [data-np-select])[data-size="sm"] {
   --np-select-height: calc(var(--np-spacing) * 7);
-  --np-select-radius: min(var(--np-radius-md), 12px);
+  --np-select-radius: var(--np-radius-md);
 }
 
 .np-select-lg,

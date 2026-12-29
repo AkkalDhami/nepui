@@ -13,31 +13,88 @@
   display: block;
 }
 
-/* The trigger inside a wrapper becomes the anchor */
-:is(.np-menu, [data-np-menu], .np-menu-sub, [data-np-menu-sub])
-  > [popovertarget] {
-  anchor-name: var(--np-menu-anchor);
-}
+@supports (position-area: block-end) and (anchor-name: --np) {
+  /* The trigger inside a wrapper becomes the anchor. */
+  :is(.np-menu, [data-np-menu], .np-menu-sub, [data-np-menu-sub])
+    > [popovertarget] {
+    anchor-name: var(--np-menu-anchor);
+  }
 
-/* A popover popup: top layer, placed under its trigger, aligned to its start.
-   With no anchor support the insets stay `auto`, so it opens next to the trigger. */
-:is(.np-menu-content, [data-np-menu-content])[popover] {
-  position: fixed;
-  inset: auto;
-  margin: 0;
-  border: 0;
-  position-anchor: var(--np-menu-anchor);
-  top: calc(anchor(bottom) + var(--np-menu-offset, 0.25rem));
-  left: anchor(left);
-  min-width: max(var(--np-menu-min-width, 8rem), anchor-size(width));
-  position-try-fallbacks: flip-block, flip-inline;
-  opacity: 0;
-  transform: scale(0.95);
-  transition:
-    opacity 100ms ease,
-    transform 100ms ease,
-    display 100ms allow-discrete,
-    overlay 100ms allow-discrete;
+  /* Native popover markup is tethered to its trigger. Base UI's positioner
+     remains responsible for placement in browsers without anchor support. */
+  :is(.np-menu-content, [data-np-menu-content])[popover] {
+    --np-menu-side-area: block-end;
+    --np-menu-align-start: span-inline-end;
+    --np-menu-align-end: span-inline-start;
+
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    border: 0;
+    position-anchor: var(--np-menu-anchor);
+    position-area: var(--np-menu-side-area) var(--np-menu-align-start);
+    margin-block-start: var(--np-menu-offset, 0.25rem);
+    min-width: max(var(--np-menu-min-width, 8rem), anchor-size(width));
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    opacity: 0;
+    transform: scale(0.95);
+    transition:
+      opacity 100ms ease,
+      transform 100ms ease,
+      display 100ms allow-discrete,
+      overlay 100ms allow-discrete;
+  }
+
+  :is(.np-menu-content, [data-np-menu-content])[popover][data-side="top"] {
+    --np-menu-side-area: block-start;
+
+    margin-block-start: 0;
+    margin-block-end: var(--np-menu-offset, 0.25rem);
+  }
+
+  :is(.np-menu-content, [data-np-menu-content])[popover]:is(
+      [data-side="right"],
+      [data-side="inline-end"]
+    ) {
+    --np-menu-side-area: inline-end;
+    --np-menu-align-start: span-block-end;
+    --np-menu-align-end: span-block-start;
+
+    margin-block-start: 0;
+    margin-inline-start: var(--np-menu-offset, 0.25rem);
+  }
+
+  :is(.np-menu-content, [data-np-menu-content])[popover]:is(
+      [data-side="left"],
+      [data-side="inline-start"]
+    ) {
+    --np-menu-side-area: inline-start;
+    --np-menu-align-start: span-block-end;
+    --np-menu-align-end: span-block-start;
+
+    margin-block-start: 0;
+    margin-inline-end: var(--np-menu-offset, 0.25rem);
+  }
+
+  :is(.np-menu-content, [data-np-menu-content])[popover][data-align="center"] {
+    position-area: var(--np-menu-side-area);
+  }
+
+  :is(.np-menu-content, [data-np-menu-content])[popover][data-align="end"] {
+    position-area: var(--np-menu-side-area) var(--np-menu-align-end);
+  }
+
+  :is(.np-menu-sub-content, [data-np-menu-sub-content])[popover] {
+    --np-menu-side-area: inline-end;
+    --np-menu-align-start: span-block-end;
+    --np-menu-align-end: span-block-start;
+
+    margin-block-start: 0;
+    margin-inline-start: var(--np-menu-offset, 0.25rem);
+  }
 }
 
 :is(.np-menu-content, [data-np-menu-content])[popover]:popover-open {
@@ -50,13 +107,6 @@
     opacity: 0;
     transform: scale(0.95);
   }
-}
-
-/* A submenu opens beside its trigger */
-:is(.np-menu-sub-content, [data-np-menu-sub-content])[popover] {
-  top: anchor(top);
-  left: calc(anchor(right) + var(--np-menu-offset, 0.25rem));
-  margin-top: -0.25rem;
 }
 
 /* ==========================================================================
@@ -191,7 +241,7 @@
   padding: 0.25rem 0.375rem;
 
   border: 0;
-  border-radius: var(--np-menu-item-radius, 0.375rem);
+  border-radius: var(--np-menu-item-radius, var(--np-radius-sm));
   background: transparent;
   color: inherit;
 

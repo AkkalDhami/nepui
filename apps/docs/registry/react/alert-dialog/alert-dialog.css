@@ -140,8 +140,13 @@ dialog:is(.np-alert-dialog, [data-np-alert-dialog])[open]::backdrop {
   }
 }
 
-html:has(dialog:is(.np-alert-dialog, [data-np-alert-dialog]):modal) {
+dialog:is(.np-alert-dialog, [data-np-alert-dialog]):modal {
+  overscroll-behavior: contain;
+}
+
+dialog:is(.np-alert-dialog, [data-np-alert-dialog])::backdrop {
   overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .np-alert-dialog-sm,
