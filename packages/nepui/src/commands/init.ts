@@ -2,12 +2,22 @@ import fs from "fs-extra"
 import ora from "ora"
 import path from "node:path"
 import prompts from "prompts"
+import {
+  DEFAULT_STATE,
+  decodePreset,
+  encodePreset,
+  fullCss,
+} from "@nepui/presets"
 import * as logger from "@/utils/logger.js"
 import { resolveAllDestinations } from "@/installer/paths.js"
 import { installFiles } from "@/installer/install.js"
 import { fetchTokens } from "@/registry/fech.js"
 import { VALID_TARGETS, type Target, type RegistryFile } from "@/types"
-import { InstallationError, UserCancelledError } from "@/utils/errors.js"
+import {
+  InstallationError,
+  UsageError,
+  UserCancelledError,
+} from "@/utils/errors.js"
 import { validateTarget } from "@/utils/validation.js"
 import {
   validateSourceDirectory,
@@ -23,9 +33,11 @@ export interface InitOptions {
   directory?: string
   force?: boolean
   local?: boolean
+  preset?: string
 }
 
 export async function initCommand(options: InitOptions): Promise<void> {
+  const preset = resolvePreset(options.preset)
   const target = options.target
     ? validateTarget(options.target)
     : await promptForTarget()
@@ -43,8 +55,12 @@ export async function initCommand(options: InitOptions): Promise<void> {
       await requirePackageJson(projectDirectory)
     }
 
-    spinner.text = "Fetching design tokens..."
-    const content = await fetchTokens(options.local)
+    spinner.text = preset
+      ? "Generating design tokens..."
+      : "Fetching design tokens..."
+    const content = preset
+      ? fullCss(preset.state)
+      : await fetchTokens(options.local)
 
     if (target === "react") {
       spinner.stop()
@@ -54,7 +70,11 @@ export async function initCommand(options: InitOptions): Promise<void> {
 
     const targetPath =
       target === "html" ? "styles/tokens.css" : "components/nepui/tokens.css"
-    const config: NepuiConfig = { target, src }
+    const config: NepuiConfig = {
+      target,
+      src,
+      ...(preset ? { preset: preset.code } : {}),
+    }
     const configFile: RegistryFile = {
       path: "nepui.json",
       content: JSON.stringify(
@@ -107,6 +127,18 @@ export async function initCommand(options: InitOptions): Promise<void> {
     spinner.fail("Initialization failed.")
     throw err
   }
+}
+
+function resolvePreset(code?: string) {
+  if (code === undefined) return null
+  const state = decodePreset(code, DEFAULT_STATE)
+  if (!state) {
+    throw new UsageError(
+      `Invalid nepui preset code: "${code}".\n\n` +
+        "Create a preset at https://nepui.vercel.app/create and copy its compact code."
+    )
+  }
+  return { state, code: encodePreset(state) }
 }
 
 async function promptForSourceDirectory(): Promise<string> {
