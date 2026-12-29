@@ -3,7 +3,7 @@
 .np-calendar,
 [data-np-calendar] {
   --np-calendar-cell-size: calc(var(--np-spacing) * 8);
-  --np-calendar-cell-radius: var(--np-radius-md);
+  --np-calendar-cell-radius: min(var(--np-radius-md), 1.25rem);
   --np-calendar-bg: var(--np-background);
   --np-calendar-padding: calc(var(--np-calendar-cell-size) / 2);
 
@@ -20,7 +20,7 @@
 .np-calendar-bordered,
 :is(.np-calendar, [data-np-calendar])[data-bordered] {
   border: 1px solid var(--np-border);
-  border-radius: var(--np-radius-lg);
+  border-radius: min(var(--np-radius-lg), 0.875rem);
 }
 
 :is(.np-calendar-months, [data-np-calendar-months]) {
@@ -285,6 +285,14 @@
   color: var(--np-primary-foreground);
 }
 
+:is(.np-calendar-day-button, [data-np-calendar-day-button]):is(
+  [data-selected-single="true"],
+  [data-range-start="true"],
+  [data-range-end="true"]
+) {
+  border-radius: var(--np-calendar-cell-radius);
+}
+
 :is(
   .np-calendar-day-button,
   [data-np-calendar-day-button]
@@ -307,8 +315,8 @@
 }
 
 :is(.np-calendar-range-start, [data-np-calendar-range-start]) {
-  border-start-start-radius: var(--np-calendar-cell-radius);
-  border-end-start-radius: var(--np-calendar-cell-radius);
+  border-start-end-radius: var(--np-calendar-cell-radius);
+  border-end-end-radius: var(--np-calendar-cell-radius);
 }
 
 :is(.np-calendar-range-end, [data-np-calendar-range-end]) {

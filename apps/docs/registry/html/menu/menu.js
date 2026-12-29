@@ -10,6 +10,11 @@
   var HOVER_CLOSE_GRACE = 150
   var TYPEAHEAD_RESET = 500
 
+  var NATIVE =
+    typeof CSS !== "undefined" &&
+    CSS.supports("position-area", "block-end") &&
+    CSS.supports("anchor-name", "--np")
+
   /* ------------------------------------------------------------------ *
    * Positioning (pure, so it can be tested without a browser)
    * ------------------------------------------------------------------ */
@@ -221,6 +226,40 @@
       }
 
       content.style.maxHeight = ""
+
+      if (NATIVE) {
+        if (!content.__npAnchorName) {
+          content.__npAnchorName = "--np-menu-" + ++uid
+          trigger.style.setProperty("anchor-name", content.__npAnchorName)
+          content.style.setProperty("--np-menu-anchor", content.__npAnchorName)
+        }
+
+        content.style.removeProperty("left")
+        content.style.removeProperty("top")
+
+        var nativeSize = {
+          width: content.offsetWidth,
+          height: content.offsetHeight,
+        }
+        var nativeViewport = {
+          width: document.documentElement.clientWidth,
+          height: document.documentElement.clientHeight,
+        }
+        var nativePosition = computePosition(
+          r,
+          nativeSize,
+          nativeViewport,
+          opts
+        )
+
+        content.style.maxHeight = Math.floor(nativePosition.maxHeight) + "px"
+        content.setAttribute("data-side", nativePosition.side)
+        content.setAttribute("data-align", opts.align)
+        content.style.setProperty("--anchor-width", r.width + "px")
+        content.style.setProperty("--np-menu-offset", opts.sideOffset + "px")
+        return
+      }
+
       content.style.left = "0px"
       content.style.top = "0px"
 
@@ -235,6 +274,7 @@
       content.style.left = Math.round(p.x) + "px"
       content.style.top = Math.round(p.y) + "px"
       content.setAttribute("data-side", p.side)
+      content.setAttribute("data-align", opts.align)
       content.style.setProperty(
         "--transform-origin",
         p.originX + "px " + p.originY + "px"

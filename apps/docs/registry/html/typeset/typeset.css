@@ -220,7 +220,7 @@
   ) {
   outline: 2px solid var(--np-ring);
   outline-offset: 2px;
-  border-radius: 0.125em;
+  border-radius: var(--np-radius-sm);
 }
 
 :where(.np-typeset, [data-np-typeset])
@@ -284,7 +284,7 @@
   background-color: color-mix(in oklch, var(--np-warning) 30%, transparent);
   color: inherit;
   padding: 0.05em 0.15em;
-  border-radius: 0.2em;
+  border-radius: var(--np-radius-sm);
 }
 
 :where(.np-typeset, [data-np-typeset])

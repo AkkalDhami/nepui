@@ -6,12 +6,14 @@
   --np-scroll-area-thumb-color: var(--np-border);
   --np-scroll-area-overflow-x: auto;
   --np-scroll-area-overflow-y: auto;
+  --np-scroll-area-radius: min(var(--np-radius-md), 1.25rem);
 
   position: relative;
   box-sizing: border-box;
   overflow-x: var(--np-scroll-area-overflow-x);
   overflow-y: var(--np-scroll-area-overflow-y);
   scrollbar-width: thin;
+  border-radius: var(--np-scroll-area-radius, var(--np-radius-md));
   scrollbar-color: var(--np-scroll-area-thumb-color) transparent;
   transition: box-shadow 150ms ease;
 }

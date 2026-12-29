@@ -6,7 +6,7 @@ const MIN_HEIGHT = 96
 
 const NATIVE =
   typeof CSS !== "undefined" &&
-  CSS.supports("position-area", "bottom") &&
+  CSS.supports("position-area", "block-end") &&
   CSS.supports("anchor-name", "--np")
 
 const prefs = new WeakMap()

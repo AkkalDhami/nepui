@@ -54,7 +54,7 @@
   .np-toggle-group-sm,
   [data-size="sm"]
 ) {
-  --np-toggle-group-radius: min(var(--np-radius-md), 10px);
+  --np-toggle-group-radius: var(--np-radius-md);
 }
 
 :is(.np-toggle-group, [data-np-toggle-group]):is(
@@ -64,7 +64,7 @@
   > :is(.np-toggle, [data-np-toggle]) {
   --np-toggle-height: 1.75rem;
   --np-toggle-min-width: 1.75rem;
-  --np-toggle-radius: min(var(--np-radius-md), 12px);
+  --np-toggle-radius: var(--np-radius-md);
   --np-toggle-font-size: 0.8rem;
 }
 

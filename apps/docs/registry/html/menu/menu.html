@@ -53,7 +53,7 @@
 
       <section>
         <h2>Basic (class)</h2>
-        <div class="np-menu" style="--np-menu-anchor: --menu-basic">
+        <div class="np-menu">
           <button
             class="np-button np-button-outline"
             type="button"
@@ -118,7 +118,7 @@
 
       <section>
         <h2>Data attributes</h2>
-        <div data-np-menu style="--np-menu-anchor: --menu-data">
+        <div data-np-menu>
           <button
             data-np-button
             data-variant="outline"
@@ -157,7 +157,7 @@
       <section>
         <h2>Submenu, checkboxes and radio items</h2>
         <div class="row">
-          <div class="np-menu" style="--np-menu-anchor: --menu-sub">
+          <div class="np-menu">
             <button
               class="np-button np-button-outline"
               type="button"
@@ -176,10 +176,7 @@
               <button class="np-menu-item" type="button" role="menuitem">
                 Team
               </button>
-              <div
-                class="np-menu-sub"
-                style="--np-menu-anchor: --menu-sub-invite"
-              >
+              <div class="np-menu-sub">
                 <button
                   class="np-menu-item np-menu-sub-trigger"
                   type="button"
@@ -222,7 +219,7 @@
             </div>
           </div>
 
-          <div class="np-menu" style="--np-menu-anchor: --menu-check">
+          <div class="np-menu">
             <button
               class="np-button np-button-outline"
               type="button"
@@ -243,12 +240,6 @@
                 type="button"
                 role="menuitemcheckbox"
                 aria-checked="true"
-                onclick="
-                  this.setAttribute(
-                    'aria-checked',
-                    this.getAttribute('aria-checked') !== 'true'
-                  )
-                "
               >
                 <span class="np-menu-item-indicator"
                   ><svg
@@ -269,12 +260,6 @@
                 type="button"
                 role="menuitemcheckbox"
                 aria-checked="false"
-                onclick="
-                  this.setAttribute(
-                    'aria-checked',
-                    this.getAttribute('aria-checked') !== 'true'
-                  )
-                "
               >
                 <span class="np-menu-item-indicator"
                   ><svg
@@ -295,45 +280,5 @@
         </div>
       </section>
     </main>
-
-    <script>
-      /* Optional: arrow-key navigation and focus on open. */
-      document.addEventListener(
-        "toggle",
-        (event) => {
-          if (
-            event.newState === "open" &&
-            event.target.matches('[role="menu"]')
-          ) {
-            event.target
-              .querySelector('[role^="menuitem"]:not(:disabled)')
-              ?.focus()
-          }
-        },
-        true
-      )
-
-      document.addEventListener("keydown", (event) => {
-        const menu = event.target.closest('[role="menu"]')
-        if (!menu) return
-
-        const items = [
-          ...menu.querySelectorAll('[role^="menuitem"]:not(:disabled)'),
-        ].filter((item) => item.closest('[role="menu"]') === menu)
-        const index = items.indexOf(document.activeElement)
-        let next
-
-        if (event.key === "ArrowDown") next = items[(index + 1) % items.length]
-        else if (event.key === "ArrowUp")
-          next = items[(index - 1 + items.length) % items.length]
-        else if (event.key === "Home") next = items[0]
-        else if (event.key === "End") next = items[items.length - 1]
-
-        if (next) {
-          event.preventDefault()
-          next.focus()
-        }
-      })
-    </script>
   </body>
 </html>

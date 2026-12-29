@@ -41,6 +41,10 @@
   --np-otp-field-separator-width: calc(var(--spacing) * 4);
 }
 
+:is(.np-otp-field, [data-np-otp-field]).rounded-full {
+  --np-otp-field-radius: var(--np-radius-full, 9999px);
+}
+
 .np-otp-field-input,
 [data-np-otp-field-input] {
   box-sizing: border-box;
@@ -65,6 +69,10 @@
     background-color 150ms ease,
     border-color 150ms ease,
     box-shadow 150ms ease;
+}
+
+:is(.np-otp-field-input, [data-np-otp-field-input]).rounded-full {
+  border-radius: var(--np-radius-full, 9999px);
 }
 
 @media (min-width: 48rem) {
