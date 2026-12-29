@@ -22,7 +22,7 @@ export type NavItem = {
 const NAV_ITEMS: NavItem[] = [
   { label: "Docs", href: "/docs" },
   { label: "Components", href: "/docs/components" },
-  { label: "Create", href: "/create" },
+  // { label: "Create", href: "/create" },
 ]
 
 const GITHUB_URL = siteConfig.github
