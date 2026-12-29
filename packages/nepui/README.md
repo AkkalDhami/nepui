@@ -12,6 +12,9 @@ npx nepui@latest init --target react . # current directory
 npx nepui@latest init --target react my-app
 npx nepui@latest init --target react --src .
 
+npx nepui@latest init --target react --preset n3HremVE
+npx nepui@latest init --target html --src ./src --preset nCxwo9Pg
+
 npx nepui@latest init                 # prompts for target and directory
 
 npx nepui@latest add button
@@ -20,9 +23,15 @@ npx nepui@latest add button card spinner input textarea field avatar item
 npx nepui@latest add --all
 ```
 
-`init` downloads `tokens.css` to `components/nepui/tokens.css` for React or
-`styles/tokens.css` for HTML, inside the selected project directory. React
-initialization requires a valid `package.json` in that directory before it
+By default, `init` downloads `tokens.css` to `components/nepui/tokens.css` for
+React or `styles/tokens.css` for HTML, inside the selected project directory.
+With `--preset <code>`, it generates the same complete token file locally from a
+compact theme code created on the [Create page](https://nepui.vercel.app/create).
+Preset initialization works offline, validates the code before writing files,
+and stores its canonical form in `nepui.json`. Legacy `np1.*` codes are accepted
+and migrated automatically.
+
+React initialization requires a valid `package.json` in that directory before it
 installs dependencies. It also writes `nepui.json` in the project directory.
 The `--src` option (or the interactive prompt) sets the source root used for
 components and tokens; its default is `.`.
