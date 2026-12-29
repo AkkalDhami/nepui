@@ -22,6 +22,7 @@ export type NavItem = {
 const NAV_ITEMS: NavItem[] = [
   { label: "Docs", href: "/docs" },
   { label: "Components", href: "/docs/components" },
+  { label: "Create", href: "/create" },
 ]
 
 const GITHUB_URL = siteConfig.github
@@ -82,21 +83,21 @@ export function Navbar({ className }: NavbarProps) {
       aria-label="Main"
       className={cn("sticky top-0 z-50 w-full bg-background", className)}
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-2">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:gap-4">
         <Logo variant="default" />
 
-        <div className="flex items-center gap-5">
-          <div className="flex items-center gap-4">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-5">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-4">
             <div className="hidden items-center gap-2 md:flex">
               {NAV_ITEMS.map((item) => (
                 <DesktopNavLink key={item.href} item={item} />
               ))}
             </div>
-            <div className="ml-auto w-full max-w-64">
+            <div className="ml-auto w-auto max-w-64 sm:w-full">
               <CommandMenu tree={source.pageTree} navItems={NAV_ITEMS} />
             </div>
-            <div className="flex items-center gap-2">
-              <GitHubLink />
+            <div className="flex items-center gap-1 sm:gap-2">
+              <GitHubLink className="hidden sm:inline-flex" />
               <ThemeToggle />
             </div>
 
