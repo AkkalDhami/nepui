@@ -17,8 +17,6 @@ export const PAGES_NEW = [
   "/docs/components/html/password-input",
   "/docs/components/react/command",
   "/docs/components/html/command",
-  "/docs/components/react/drawer",
-  "/docs/components/html/drawer",
   "/docs/components/react/number-input",
   "/docs/components/react/menubar",
   "/docs/components/html/number-input",
@@ -51,6 +49,8 @@ export const PAGES_NEW = [
   "/docs/components/html/marker",
   "/docs/components/react/code-block",
   "/docs/components/html/code-block",
+  "/docs/components/html/copy-button",
+  "/docs/components/react/copy-button",
   "/docs/components/react/context-menu",
   "/docs/components/html/context-menu",
   "/docs/components/react/group",
@@ -60,6 +60,8 @@ export const PAGES_NEW = [
   "/docs/backgrounds/react/aurora",
   "/docs/text-effects/html/gradient-text",
   "/docs/text-effects/react/gradient-text",
+  "/docs/text-effects/html/word-rotate",
+  "/docs/text-effects/react/word-rotate",
 ]
 
 export const PAGES_UPDATED = []
