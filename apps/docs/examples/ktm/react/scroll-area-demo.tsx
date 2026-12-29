@@ -12,11 +12,11 @@ const tags = Array.from({ length: 50 }).map(
 export default function ScrollAreaDemo() {
   return (
     <ScrollArea
+      fade
       style={{
         height: "18rem",
         width: "12rem",
         border: "1px solid var(--np-border)",
-        borderRadius: "var(--np-radius-md)",
       }}
     >
       <div style={{ padding: "1rem", fontSize: "0.875rem" }}>

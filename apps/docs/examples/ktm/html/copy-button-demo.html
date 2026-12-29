@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Copy Button</title>
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/button.css" />
+    <link rel="stylesheet" href="./styles/icon-swap.css" />
+    <link rel="stylesheet" href="./styles/copy-button.css" />
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .np-preview-section {
+        display: flex;
+        flex-direction: column;
+        gap: 0.325rem;
+      }
+      .np-preview-stack {
+        display: flex;
+        gap: 0.325rem;
+        align-items: center;
+
+        &pre {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="np-preview-section">
+      <h3>Literal text</h3>
+      <div class="np-preview-row">
+        <button
+          class="np-button np-copy-button"
+          data-variant="outline"
+          type="button"
+          data-copy="npx nepui@latest add copy-button"
+        >
+          Copy
+        </button>
+      </div>
+    </section>
+
+    <section class="np-preview-section">
+      <h3>Copy from target</h3>
+      <div class="np-preview-stack">
+        <pre id="copy-button-code"><code>npm install</code></pre>
+        <button
+          class="np-button np-copy-button"
+          data-variant="outline"
+          type="button"
+          data-size="icon"
+          command="--copy"
+          commandfor="copy-button-code"
+          data-copy-target="#copy-button-code"
+        ></button>
+      </div>
+    </section>
+
+    <section class="np-preview-section">
+      <h3>Icon only</h3>
+      <div class="np-preview-row">
+        <button
+          class="np-button np-copy-button"
+          data-variant="outline"
+          data-size="icon"
+          type="button"
+          data-copy="npx nepui@latest add copy-button"
+          aria-label="Copy install command"
+        ></button>
+        <button
+          class="np-button np-button-rounded np-copy-button"
+          data-variant="ghost"
+          data-size="icon"
+          type="button"
+          data-copy="npx nepui@latest add copy-button"
+          aria-label="Copy install command"
+        ></button>
+      </div>
+    </section>
+
+    <script src="./javascripts/copy-button.js"></script>
+  </body>
+</html>

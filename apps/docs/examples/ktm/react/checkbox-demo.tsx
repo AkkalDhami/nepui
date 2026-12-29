@@ -19,8 +19,8 @@ export default function CheckboxDemo() {
           gap: "0.5rem",
         }}
       >
-        <Checkbox id="terms" />
-        <Label htmlFor="terms">Accept terms and conditions</Label>
+        <Checkbox id="np-terms" />
+        <Label htmlFor="np-terms">Accept terms and conditions</Label>
       </div>
 
       <div
