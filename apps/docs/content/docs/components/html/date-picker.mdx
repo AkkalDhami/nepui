@@ -29,8 +29,12 @@ contributor:
   manual={
     <Steps>
       <Step>
-        Add the [Popover](/docs/components/html/popover) and [Calendar](/docs/components/html/calendar) stylesheets and scripts, and the [Button](/docs/components/html/button) stylesheet.
+        Install the required nepui dependencies:
       </Step>
+      <PackageManagerTabs
+        command="npx nepui@latest add popover calendar button"
+        className="mt-4"
+      />
       <Step>Copy and paste the following stylesheet into your project.</Step>
       <ComponentSource
         target="html"
@@ -161,17 +165,6 @@ With `data-editable` the picker is a text field with a calendar button. Typing a
   name="date-picker-time"
   target="html"
   styles={["/popover/popover.css", "/calendar/calendar.css", "/button/button.css", "/label/label.css", "/input/input.css", "/input-group/input-group.css"]}
-  scripts={["/popover/popover.js", "/calendar/calendar.js", "/date-picker/date-picker.js"]}
-/>
-
----
-
-## RTL
-
-<ComponentPreview
-  name="date-picker-rtl"
-  target="html"
-  styles={["/popover/popover.css", "/calendar/calendar.css", "/button/button.css", "/label/label.css"]}
   scripts={["/popover/popover.js", "/calendar/calendar.js", "/date-picker/date-picker.js"]}
 />
 

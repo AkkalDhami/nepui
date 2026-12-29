@@ -1,0 +1,131 @@
+---
+title: Copy Button
+description: Copy text, form values, or an element’s content with accessible success and failure feedback.
+contributor:
+  - name: Akkal Dhami
+    url: https://www.akkal.com.np
+    avatar: https://github.com/akkaldhami.png
+---
+
+<ComponentPreview
+  name="copy-button-demo"
+  target="html"
+  styles={["/button/button.css", "/icon-swap/icon-swap.css"]}
+  scripts={["/copy-button/copy-button.js"]}
+/>
+
+---
+
+## Installation
+
+<ManualInstallation
+  name="copy-button"
+  target="html"
+  cli={
+    <PackageManagerTabs
+      command="npx nepui@latest add copy-button"
+      className="mt-4"
+    />
+  }
+  manual={
+    <Steps>
+      <Step>Install the required nepui dependencies:</Step>
+      <PackageManagerTabs command="npx nepui@latest add icon-swap button" className="mt-6"/>
+
+      <Step>Copy and paste the following code into your project.</Step>
+      <ComponentSource
+        target="html"
+        name="copy-button"
+        title="html/copy-button.html"
+        fileTarget="html/copy-button.html"
+      />
+      <ComponentSource
+        target="html"
+        name="copy-button"
+        title="styles/copy-button.css"
+        fileTarget="styles/copy-button.css"
+      />
+      <ComponentSource
+        target="html"
+        name="copy-button"
+        title="javascripts/copy-button.js"
+        fileTarget="javascripts/copy-button.js"
+      />
+
+      <Step>Update the import paths to match your project setup.</Step>
+    </Steps>
+
+}
+/>
+
+---
+
+## Usage
+
+Link the design tokens, button styles, icon-swap styles, and copy-button styles. Load the script once at the end of the document.
+
+```html
+<link rel="stylesheet" href="./styles/tokens.css" />
+<link rel="stylesheet" href="./styles/button.css" />
+<link rel="stylesheet" href="./styles/icon-swap.css" />
+<link rel="stylesheet" href="./styles/copy-button.css" />
+
+<script src="./javascripts/copy-button.js" defer></script>
+```
+
+Use `data-copy` for a literal string or `data-copy-target` for an element selector. The target’s text is copied, or its `.value` when the target is an input or textarea.
+
+```html
+<button
+  class="np-button np-copy-button"
+  type="button"
+  data-copy="npx nepui@latest add copy-button"
+>
+  Copy command
+</button>
+
+<pre id="install-command"><code>npm install</code></pre>
+<button
+  class="np-button np-copy-button"
+  type="button"
+  data-copy-target="#install-command"
+>
+  Copy code
+</button>
+```
+
+### Invoker Commands
+
+Use `command="--copy"` and `commandfor` when the button should copy an existing element. The script listens for the native command event in its capture phase and keeps a click fallback for browsers without Invoker Commands.
+
+```html
+<pre id="snippet"><code>const theme = "ocean"</code></pre>
+<button
+  class="np-button np-copy-button"
+  type="button"
+  command="--copy"
+  commandfor="snippet"
+  aria-label="Copy JavaScript code"
+>
+  Copy
+</button>
+```
+
+### Feedback
+
+The button swaps its icon and label while a visually hidden status region announces the result. No tooltip is displayed. Success and failure are both visible, the button stays enabled, and repeated messages are announced again. Use `data-copied-text`, `data-failed-text`, and `data-copy-timeout` to customize the feedback.
+
+```html
+<button
+  class="np-button np-copy-button"
+  type="button"
+  data-copy="Hello"
+  data-copied-text="Copied!"
+  data-failed-text="Try again"
+  data-copy-timeout="2500"
+>
+  Copy greeting
+</button>
+```
+
+The Clipboard API requires a secure context. If permission is denied or the API is unavailable, the component tries a temporary textarea fallback before showing the failure state.
