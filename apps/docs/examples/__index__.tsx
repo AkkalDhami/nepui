@@ -162,6 +162,8 @@ import KtmReactContextMenuRadio from "./ktm/react/context-menu-radio"
 import KtmReactContextMenuShortcuts from "./ktm/react/context-menu-shortcuts"
 import KtmReactContextMenuSides from "./ktm/react/context-menu-sides"
 import KtmReactContextMenuSubmenu from "./ktm/react/context-menu-submenu"
+import KtmReactCopyButtonDemo from "./ktm/react/copy-button-demo"
+import KtmReactCopyButtonRounded from "./ktm/react/copy-button-rounded"
 import KtmReactDatePickerDemo from "./ktm/react/date-picker-demo"
 import KtmReactDatePickerDob from "./ktm/react/date-picker-dob"
 import KtmReactDatePickerInput from "./ktm/react/date-picker-input"
@@ -653,6 +655,8 @@ export const ExamplesIndex: Record<
       "context-menu-shortcuts": KtmReactContextMenuShortcuts,
       "context-menu-sides": KtmReactContextMenuSides,
       "context-menu-submenu": KtmReactContextMenuSubmenu,
+      "copy-button-demo": KtmReactCopyButtonDemo,
+      "copy-button-rounded": KtmReactCopyButtonRounded,
       "date-picker-demo": KtmReactDatePickerDemo,
       "date-picker-dob": KtmReactDatePickerDob,
       "date-picker-input": KtmReactDatePickerInput,
@@ -1139,6 +1143,7 @@ export const ExamplesIndex: Record<
       "context-menu-shortcuts": "ktm/html/context-menu-shortcuts.html",
       "context-menu-sides": "ktm/html/context-menu-sides.html",
       "context-menu-submenu": "ktm/html/context-menu-submenu.html",
+      "copy-button-demo": "ktm/html/copy-button-demo.html",
       "date-picker-demo": "ktm/html/date-picker-demo.html",
       "date-picker-dob": "ktm/html/date-picker-dob.html",
       "date-picker-input": "ktm/html/date-picker-input.html",
