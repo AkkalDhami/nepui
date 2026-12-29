@@ -85,7 +85,7 @@
 .np-menubar-content,
 [data-np-menubar-content] {
   --np-menubar-min-width: 9rem;
-  --np-menubar-content-radius: var(--np-radius-lg);
+  --np-menubar-content-radius: min(var(--np-radius-lg), 0.875rem);
   --np-menubar-content-bg: var(--np-popover, var(--np-background));
   --np-menubar-content-fg: var(--np-popover-foreground, var(--np-foreground));
   --np-menubar-content-padding: calc(var(--np-spacing) * 1);

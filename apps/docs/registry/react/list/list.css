@@ -46,7 +46,7 @@
   --np-list-column-gap: calc(var(--np-spacing) * 5);
   --np-list-item-py: 0px;
   --np-list-item-px: 0px;
-  --np-list-item-radius: var(--np-radius-md);
+  --np-list-item-radius: min(var(--np-radius-md), 0.5rem);
 
   --np-list-option-py: calc(var(--np-spacing) * 1.5);
   --np-list-option-px: calc(var(--np-spacing) * 2.5);
@@ -322,7 +322,7 @@
   --np-list-option-px: 0.75em;
   --np-list-gap: 0px;
   --np-list-border-width: 1px;
-  --np-list-radius: var(--np-radius-lg);
+  --np-list-radius: min(var(--np-radius-lg), 0.875rem);
   --np-list-bg: var(--np-card);
   --np-list-color: var(--np-card-foreground);
   --np-list-overflow: clip;

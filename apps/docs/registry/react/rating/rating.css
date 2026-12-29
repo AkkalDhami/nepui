@@ -36,7 +36,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: calc(var(--np-rating-size) / 4);
+  border-radius: var(--np-radius-sm);
   background: transparent;
   color: var(--np-rating-empty-color);
   font: inherit;

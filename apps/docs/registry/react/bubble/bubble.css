@@ -5,8 +5,8 @@
   --np-bubble-bg: var(--np-primary);
   --np-bubble-color: var(--np-primary-foreground);
   --np-bubble-border-color: transparent;
-  --np-bubble-radius: var(--np-radius-xl);
-  --np-bubble-radius-join: var(--np-radius-sm);
+  --np-bubble-radius: min(var(--np-radius-xl), 1.25rem);
+  --np-bubble-radius-join: min(var(--np-radius-sm), 0.5rem);
   --np-bubble-padding-block: calc(var(--np-spacing) * 2);
   --np-bubble-padding-inline: calc(var(--np-spacing) * 3);
   --np-bubble-font-size: 0.875rem;

@@ -4,7 +4,7 @@
 [data-np-attachment] {
   --np-attachment-padding: calc(var(--np-spacing) * 2);
   --np-attachment-gap: calc(var(--np-spacing) * 3);
-  --np-attachment-radius: var(--np-radius-xl);
+  --np-attachment-radius: min(var(--np-radius-xl), 1.25rem);
   --np-attachment-font-size: 0.875rem;
   --np-attachment-media-size: 2.5rem;
   --np-attachment-icon-size: 1.25rem;
@@ -55,7 +55,7 @@
 ) {
   --np-attachment-padding: calc(var(--np-spacing) * 1.5);
   --np-attachment-gap: calc(var(--np-spacing) * 2);
-  --np-attachment-radius: var(--np-radius-lg);
+  --np-attachment-radius: min(var(--np-radius-lg), 0.75rem);
   --np-attachment-media-size: 2rem;
   --np-attachment-icon-size: 1rem;
 }
@@ -66,7 +66,7 @@
 ) {
   --np-attachment-padding: calc(var(--np-spacing) * 1);
   --np-attachment-gap: calc(var(--np-spacing) * 2);
-  --np-attachment-radius: var(--np-radius-md);
+  --np-attachment-radius: min(var(--np-radius-md), 0.87rem);
   --np-attachment-font-size: 0.75rem;
   --np-attachment-media-size: 1.5rem;
   --np-attachment-icon-size: 0.875rem;
@@ -159,7 +159,7 @@
   width: var(--np-attachment-media-size);
   height: var(--np-attachment-media-size);
   overflow: hidden;
-  border-radius: var(--np-radius-md);
+  border-radius: min(var(--np-radius-md), 0.875rem);
   background-color: var(--np-attachment-media-bg);
   color: var(--np-attachment-media-color);
 }

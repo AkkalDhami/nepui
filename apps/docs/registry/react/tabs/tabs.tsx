@@ -1,6 +1,6 @@
 "use client"
 
-import type { ComponentProps } from "react"
+import type { ComponentProps, Ref } from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
@@ -62,12 +62,34 @@ function TabsList({ className, variant = "default", ...props }: TabsListProps) {
   )
 }
 
+function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
+  if (typeof ref === "function") ref(value)
+  else if (ref) (ref as { current: T | null }).current = value
+}
+
+function revealSelectedTab(tab: HTMLElement | null) {
+  if (tab?.getAttribute("aria-selected") !== "true") return
+  requestAnimationFrame(() => {
+    const options: ScrollIntoViewOptions & { container: "nearest" } = {
+      block: "nearest",
+      inline: "nearest",
+      container: "nearest",
+    }
+    tab.scrollIntoView(options)
+  })
+}
+
 function TabsTrigger({
   className,
+  ref,
   ...props
 }: ComponentProps<typeof TabsPrimitive.Tab>) {
   return (
     <TabsPrimitive.Tab
+      ref={(tab) => {
+        assignRef(ref, tab)
+        revealSelectedTab(tab)
+      }}
       data-slot="tabs-trigger"
       className={(state) =>
         cn(

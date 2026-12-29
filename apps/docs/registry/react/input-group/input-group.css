@@ -202,10 +202,7 @@
 }
 
 :is(.np-input-group-addon, [data-np-input-group-addon]) > kbd {
-  border-radius: max(
-    0px,
-    calc(var(--np-radius, var(--np-radius-md, 0.5rem)) - 5px)
-  );
+  border-radius: var(--np-radius-sm);
 }
 
 /* inline-start (the default): pull a button / key closer to the edge */

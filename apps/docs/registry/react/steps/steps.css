@@ -18,6 +18,7 @@
   --np-step-size: 1.825rem;
   --np-step-bg: var(--np-muted);
   --np-step-border-color: var(--np-background);
+  --np-step-radius: min(var(--np-radius-lg), 1.25rem);
 
   margin: 2rem 0 0.5rem;
   scroll-margin-top: 5rem;
@@ -48,7 +49,7 @@
   height: var(--np-step-size);
   margin-right: 0.5rem;
 
-  border-radius: 9999px;
+  border-radius: var(--np-step-radius);
   border-color: var(--np-step-border-color);
   background-color: var(--np-step-bg);
 

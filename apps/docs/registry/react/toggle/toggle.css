@@ -99,7 +99,7 @@
 :is(.np-toggle, [data-np-toggle])[data-size="sm"] {
   --np-toggle-height: 1.75rem;
   --np-toggle-min-width: 1.75rem;
-  --np-toggle-radius: min(var(--np-radius-md), 12px);
+  --np-toggle-radius: var(--np-radius-md);
   --np-toggle-font-size: 0.8rem;
 }
 
@@ -107,6 +107,21 @@
 :is(.np-toggle, [data-np-toggle])[data-size="lg"] {
   --np-toggle-height: 2.25rem;
   --np-toggle-min-width: 2.25rem;
+}
+
+:is(.np-toggle, [data-np-toggle]).rounded-full {
+  --np-toggle-radius: var(--np-radius-full, 9999px);
+  border-radius: var(--np-toggle-radius);
+}
+
+:is(.np-toggle, [data-np-toggle]).rounded-full:is(
+    :empty,
+    :has(> svg:only-child),
+    [data-np-icon-only]
+  ) {
+  inline-size: var(--np-toggle-height);
+  min-inline-size: var(--np-toggle-height);
+  padding-inline: 0;
 }
 
 .np-toggle-fill-icon:is([aria-pressed="true"], [data-pressed]) svg,

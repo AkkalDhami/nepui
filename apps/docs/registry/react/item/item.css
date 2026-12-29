@@ -5,7 +5,7 @@
   --np-item-gap: calc(var(--np-spacing) * 3);
   --np-item-padding-x: calc(var(--np-spacing) * 4);
   --np-item-padding-y: calc(var(--np-spacing) * 3);
-  --np-item-radius: var(--np-radius-md);
+  --np-item-radius: min(var(--np-radius-md), 1.25rem);
   --np-item-bg: transparent;
   --np-item-border: transparent;
   --np-item-hover-bg: var(--np-muted);
@@ -18,7 +18,7 @@
   --np-item-media-icon-glyph: 1rem;
   --np-item-media-bg: var(--np-muted);
   --np-item-media-border: var(--np-border);
-  --np-item-media-radius: var(--np-radius-sm);
+  --np-item-media-radius: min(var(--np-radius-sm), 0.625rem);
 
   display: flex;
   flex-wrap: wrap;

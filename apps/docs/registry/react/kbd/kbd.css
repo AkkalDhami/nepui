@@ -3,7 +3,7 @@
 .np-kbd,
 [data-np-kbd] {
   --np-kbd-height: 1.25rem;
-  --np-kbd-radius: var(--np-radius-sm, 0.25rem);
+  --np-kbd-radius: var(--np-radius-sm);
   --np-kbd-bg: var(--np-muted);
   --np-kbd-color: var(--np-muted-foreground);
   --np-kbd-border-color: var(--np-border);

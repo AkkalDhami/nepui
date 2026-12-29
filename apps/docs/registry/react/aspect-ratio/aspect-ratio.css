@@ -4,9 +4,11 @@
 [data-np-aspect-ratio] {
   --np-aspect-ratio-value: 16 / 9;
   --np-aspect-ratio-fit: cover;
+  --np-aspect-ratio-radius: min(var(--np-radius-md), 1.25rem);
 
   position: relative;
   box-sizing: border-box;
+  overflow: hidden;
   aspect-ratio: var(--np-aspect-ratio-value);
 }
 
@@ -15,6 +17,7 @@
   width: 100%;
   height: 100%;
   border: 0;
+  border-radius: inherit;
   object-fit: var(--np-aspect-ratio-fit);
 }
 

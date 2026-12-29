@@ -32,7 +32,7 @@
 .np-number-input-xs,
 :is(.np-number-input, [data-np-number-input])[data-size="xs"] {
   --np-number-input-height: 1.5rem;
-  --np-number-input-radius: min(var(--np-radius-md), 10px);
+  --np-number-input-radius: var(--np-radius-md);
   --np-number-input-button-width: 1.5rem;
   --np-number-input-icon-size: 0.75rem;
   --np-number-input-font-size: 0.75rem;
@@ -41,7 +41,7 @@
 .np-number-input-sm,
 :is(.np-number-input, [data-np-number-input])[data-size="sm"] {
   --np-number-input-height: 1.75rem;
-  --np-number-input-radius: min(var(--np-radius-md), 12px);
+  --np-number-input-radius: var(--np-radius-md);
   --np-number-input-button-width: 1.75rem;
   --np-number-input-icon-size: 0.875rem;
   --np-number-input-font-size: 0.8125rem;

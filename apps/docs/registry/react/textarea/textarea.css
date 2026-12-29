@@ -6,7 +6,7 @@
   --np-textarea-padding-x: 0.625rem;
   --np-textarea-padding-y: 0.5rem;
   --np-textarea-font-size: 0.875rem;
-  --np-textarea-radius: var(--np-radius-md);
+  --np-textarea-radius: min(var(--np-radius-md), 1.25rem);
   --np-textarea-border: var(--np-input, var(--np-border));
   --np-textarea-bg: transparent;
   --np-textarea-disabled-bg: color-mix(
