@@ -27,6 +27,38 @@
       ]
     },
     {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "Copies text or clipboard targets with accessible transient feedback.",
+      "registryDependencies": [
+        "https://nepui.vercel.app/r/react/button.json",
+        "https://nepui.vercel.app/r/react/icon-swap.json"
+      ],
+      "files": [
+        {
+          "path": "registry/react/copy-button/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/nepui/copy-button/copy-button.tsx"
+        },
+        {
+          "path": "registry/react/copy-button/copy-button.css",
+          "type": "registry:ui",
+          "target": "components/nepui/copy-button/copy-button.css"
+        },
+        {
+          "path": "registry/react/copy-button/index.ts",
+          "type": "registry:ui",
+          "target": "components/nepui/copy-button/index.ts"
+        },
+        {
+          "path": "hooks/use-copy-to-clipboard.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-copy-to-clipboard.ts"
+        }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
@@ -1819,7 +1851,7 @@
     {
       "name": "command",
       "type": "registry:ui",
-      "title": "Date Picker",
+      "title": "Command",
       "description": "Command menu for search and quick actions.",
       "dependencies": ["cmdk"],
       "registryDependencies": [

@@ -12,7 +12,7 @@
     },
     {
       "path": "registry/react/aspect-ratio/aspect-ratio.css",
-      "content": "/* nepui - Aspect Ratio */\n\n.np-aspect-ratio,\n[data-np-aspect-ratio] {\n  --np-aspect-ratio-value: 16 / 9;\n  --np-aspect-ratio-fit: cover;\n\n  position: relative;\n  box-sizing: border-box;\n  aspect-ratio: var(--np-aspect-ratio-value);\n}\n\n:is(.np-aspect-ratio, [data-np-aspect-ratio]) > :is(img, video, iframe) {\n  display: block;\n  width: 100%;\n  height: 100%;\n  border: 0;\n  object-fit: var(--np-aspect-ratio-fit);\n}\n\n.np-aspect-ratio-square,\n:is(.np-aspect-ratio, [data-np-aspect-ratio])[data-ratio=\"square\"] {\n  --np-aspect-ratio-value: 1 / 1;\n}\n\n.np-aspect-ratio-portrait,\n:is(.np-aspect-ratio, [data-np-aspect-ratio])[data-ratio=\"portrait\"] {\n  --np-aspect-ratio-value: 9 / 16;\n}\n",
+      "content": "/* nepui - Aspect Ratio */\n\n.np-aspect-ratio,\n[data-np-aspect-ratio] {\n  --np-aspect-ratio-value: 16 / 9;\n  --np-aspect-ratio-fit: cover;\n  --np-aspect-ratio-radius: min(var(--np-radius-md), 1.25rem);\n\n  position: relative;\n  box-sizing: border-box;\n  overflow: hidden;\n  aspect-ratio: var(--np-aspect-ratio-value);\n}\n\n:is(.np-aspect-ratio, [data-np-aspect-ratio]) > :is(img, video, iframe) {\n  display: block;\n  width: 100%;\n  height: 100%;\n  border: 0;\n  border-radius: inherit;\n  object-fit: var(--np-aspect-ratio-fit);\n}\n\n.np-aspect-ratio-square,\n:is(.np-aspect-ratio, [data-np-aspect-ratio])[data-ratio=\"square\"] {\n  --np-aspect-ratio-value: 1 / 1;\n}\n\n.np-aspect-ratio-portrait,\n:is(.np-aspect-ratio, [data-np-aspect-ratio])[data-ratio=\"portrait\"] {\n  --np-aspect-ratio-value: 9 / 16;\n}\n",
       "type": "registry:ui",
       "target": "components/nepui/aspect-ratio/aspect-ratio.css"
     },
