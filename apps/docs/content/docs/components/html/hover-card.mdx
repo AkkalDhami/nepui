@@ -11,6 +11,7 @@ contributor:
   name="hover-card-demo"
   target="html"
   styles={["/button/button.css", "/avatar/avatar.css"]}
+  scripts={["/hover-card/javascripts/hover-card.js"]}
 />
 
 ---
@@ -33,6 +34,12 @@ contributor:
         title="styles/hover-card.css"
         fileTarget="styles/hover-card.css"
       />
+      <ComponentSource
+        target="html"
+        name="hover-card"
+        title="javascripts/hover-card.js"
+        fileTarget="javascripts/hover-card.js"
+      />
       <Step>Update the import paths to match your project setup.</Step>
     </Steps>
   }
@@ -46,9 +53,10 @@ Link the stylesheet:
 
 ```html
 <link rel="stylesheet" href="./styles/hover-card.css">
+<script src="./javascripts/hover-card.js" defer></script>
 ```
 
-Put the trigger and the card in one `np-hover-card` wrapper. The card opens when the wrapper is hovered or focused, with no JavaScript:
+Put the trigger and the card in one `np-hover-card` wrapper. The card opens when the wrapper is hovered or focused. The CSS-only fallback works without JavaScript; load the enhancement script to use native interest popovers and CSS anchor positioning where supported:
 
 ```html
 <div class="np-hover-card">
@@ -90,6 +98,7 @@ Link the stylesheets:
   name="hover-card-profile"
   target="html"
   styles={["/button/button.css", "/avatar/avatar.css", "/badge/badge.css", "/separator/separator.css"]}
+  scripts={["/hover-card/javascripts/hover-card.js"]}
 />
 
 ---
@@ -108,6 +117,7 @@ Link the stylesheet:
   name="hover-card-sides"
   target="html"
   styles={["/button/button.css"]}
+  scripts={["/hover-card/javascripts/hover-card.js"]}
 />
 
 ---
@@ -132,6 +142,7 @@ Link the stylesheet:
   name="hover-card-delay"
   target="html"
   styles={["/button/button.css"]}
+  scripts={["/hover-card/javascripts/hover-card.js"]}
 />
 
 ---
@@ -143,6 +154,7 @@ A hover card works well as a preview for a link in text. The link still works fo
 <ComponentPreview
   name="hover-card-inline"
   target="html"
+  scripts={["/hover-card/javascripts/hover-card.js"]}
 />
 
 ---

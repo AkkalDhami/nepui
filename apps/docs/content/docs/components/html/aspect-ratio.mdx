@@ -50,8 +50,16 @@ Link the stylesheet:
 The default ratio is 16 / 9. Put an `img`, `video` or `iframe` directly inside and it fills the box:
 
 ```html
-<div class="np-aspect-ratio" style="max-width: 24rem">
-  <img src="..." alt="Image" style="border-radius: var(--np-radius-md)">
+<div class="np-aspect-ratio" style="max-width: 24rem; border-radius: var(--np-radius-md)">
+  <img src="..." alt="Image">
+</div>
+```
+
+Apply rounding to the wrapper. Direct `img`, `video` and `iframe` children inherit its radius and are clipped to the rounded box. For a circular image, combine the square ratio with `rounded-full`:
+
+```html
+<div class="np-aspect-ratio np-aspect-ratio-square rounded-full" style="max-width: 24rem">
+  <img src="..." alt="Image">
 </div>
 ```
 
