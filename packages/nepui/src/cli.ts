@@ -32,6 +32,10 @@ export function createProgram(): Command {
     .description("Initialize nepui design tokens for a target")
     .option("--target <target>", "Project target: html or react")
     .option("--src <path>", "Source directory for nepui files")
+    .option(
+      "--preset <code>",
+      "Apply a compact theme preset from the Create page"
+    )
     .option("--force", "Overwrite existing files")
     .option("--local", "Use the local registry (for development)")
     .action(async (directory: string | undefined, options: InitOptions) => {

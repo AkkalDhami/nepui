@@ -1,5 +1,6 @@
 import fs from "fs-extra"
 import path from "node:path"
+import { DEFAULT_STATE, decodePreset, encodePreset } from "@nepui/presets"
 import { InstallationError } from "@/utils/errors.js"
 import { isValidTarget } from "@/utils/validation.js"
 import type { Target } from "@/types"
@@ -7,6 +8,7 @@ import type { Target } from "@/types"
 export interface NepuiConfig {
   target: Target
   src: string
+  preset?: string
 }
 
 export function validateSourceDirectory(
@@ -65,8 +67,27 @@ export async function readProjectConfig(
     )
   }
 
+  let preset: string | undefined
+  if ("preset" in value) {
+    if (typeof value.preset !== "string") {
+      throw new InstallationError(
+        `Invalid nepui configuration:\n${configPath}\n\n` +
+          'Expected "preset" to be a compact nepui preset code.'
+      )
+    }
+    const decoded = decodePreset(value.preset, DEFAULT_STATE)
+    if (!decoded) {
+      throw new InstallationError(
+        `Invalid nepui configuration:\n${configPath}\n\n` +
+          `The preset code "${value.preset}" is not valid.`
+      )
+    }
+    preset = encodePreset(decoded)
+  }
+
   return {
     target: value.target,
     src: validateSourceDirectory(projectDirectory, value.src),
+    ...(preset ? { preset } : {}),
   }
 }
